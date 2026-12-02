@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#f5f3ef">
   <title>Wu Fei · Research, projects, and open source</title>
   <link rel="preload" href="./assets/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
   <script src="./portfolio.js" defer></script>
   <script src="./eeg.js" defer></script>
   <script src="./portfolio-details.js" defer></script>
   <script src="./three-body-orbit.js?v=2" defer></script>
   <script src="./three-body.js?v=2" defer></script>
   <script src="./visual-details.js" defer></script>
+  <script src="./skills-update.js" defer></script>
   <script src="./ask.js" defer></script>
 </head>
 <body>
@@ -97,15 +98,15 @@
         <a class="index-entry" href="#contributions">
           <div class="index-plate contribution-plate" aria-hidden="true">
             <div class="plate-diff">
-              <div class="plate-diff-header"><span class="merge-mark">Merged</span><span>TorchEEG #107</span></div>
-              <div class="diff-line diff-removed"><span class="diff-sign">−</span><code>fig, axes = plt.subplots(1, num_subplots, figsize=(num_subplots * 5, 5))</code></div>
-              <div class="diff-line diff-added"><span class="diff-sign">+</span><code>if fig_shape == None:</code></div>
-              <div class="diff-line diff-added"><span class="diff-sign">+</span><code>    fig_shape = (1, num_subplots)</code></div>
+              <div class="plate-diff-header"><span class="merge-mark">Merged</span><span>Inspect AI #6855</span></div>
+              <div class="diff-line diff-added"><span class="diff-sign">+</span><code>pad_token_id = self.tokenizer.pad_token_id</code></div>
+              <div class="diff-line diff-added"><span class="diff-sign">+</span><code>if pad_token_id is not None:</code></div>
+              <div class="diff-line diff-added"><span class="diff-sign">+</span><code>    kwargs["pad_token_id"] = pad_token_id</code></div>
             </div>
           </div>
           <div class="index-label">
             <strong>Contributions</strong>
-            <span>Merged pull requests</span>
+            <span>Vercel Skills · Inspect AI</span>
           </div>
           <span class="entry-arrow" aria-hidden="true">↗</span>
         </a>
@@ -453,27 +454,111 @@
         <div class="chapter-copy">
           <p class="chapter-topic">Open source · Merged pull requests</p>
           <h2 id="contributions-title">Contributions</h2>
-          <p class="chapter-description">Changes merged upstream across agent tooling, computer vision, documentation, and EEG.</p>
+          <p class="chapter-description">How skills update, how a batch handles an early finish, and what happens when an import stalls.</p>
           <div class="chapter-links">
+            <a class="text-link" href="#recent-merges">Explore recent merges <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#torcheeg-layout">Compare EEG layouts <span aria-hidden="true">↓</span></a>
             <a class="all-prs" href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="chapter-visual contribution-plate" data-chapter-art aria-hidden="true">
           <div class="plate-diff">
-            <div class="plate-diff-header"><span class="merge-mark">Merged</span><span>TorchEEG #107</span></div>
-            <div class="diff-line diff-removed"><span class="diff-sign">−</span><code>fig, axes = plt.subplots(1, num_subplots, figsize=(num_subplots * 5, 5))</code></div>
-            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>if fig_shape == None:</code></div>
-            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>    fig_shape = (1, num_subplots)</code></div>
+            <div class="plate-diff-header"><span class="merge-mark">Merged</span><span>Inspect AI #6855</span></div>
+            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>pad_token_id = self.tokenizer.pad_token_id</code></div>
+            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>if pad_token_id is not None:</code></div>
+            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>    kwargs["pad_token_id"] = pad_token_id</code></div>
           </div>
         </div>
       </header>
 
+      <section class="recent-merges" id="recent-merges" tabindex="-1" aria-labelledby="recent-merges-title">
+        <header class="merge-heading">
+          <div>
+            <p class="field-label"><time datetime="2026-10-01">1 Oct</time> – <time datetime="2026-12-02">2 Dec 2026</time></p>
+            <h3 id="recent-merges-title">Recent merges</h3>
+          </div>
+          <p>14 PRs across 4 repositories</p>
+        </header>
+
+        <article class="skills-case" aria-labelledby="skills-case-title">
+          <div class="update-workbench">
+            <div class="update-controls">
+              <p class="field-label"><a href="https://github.com/vercel-labs/skills">vercel-labs/skills</a></p>
+              <h4 id="skills-case-title">Which skills will this update change?</h4>
+              <p>One collection gained a skill and retired two. A second collection has an update ready.</p>
+              <fieldset id="update-options" hidden>
+                <legend>Try the update flags</legend>
+                <label><input type="checkbox" name="source" value="--source demo/writing" checked><span><code>--source</code> Limit to demo/writing</span></label>
+                <label><input type="checkbox" name="discover" value="--discover" checked><span><code>--discover</code> Install new skills</span></label>
+                <label><input type="checkbox" name="prune" value="--prune"><span><code>--prune</code> Remove verified deletions</span></label>
+              </fieldset>
+            </div>
+
+            <figure class="update-preview" id="update-plan">
+              <figcaption><strong>Example workspace</strong><span role="status" aria-atomic="true"><span data-change-count>1 change</span><span class="visually-hidden" data-change-summary> · Install outline.</span></span></figcaption>
+              <p class="sample-command"><span aria-hidden="true">$</span> <code data-update-command>npx skills update -p -y <span>--source demo/writing</span> <span>--discover</span></code></p>
+              <p class="tree-source">demo/writing</p>
+              <ul class="update-tree" aria-label="Skills from demo/writing" role="list">
+                <li><div><code>outline</code><small>New upstream</small></div><span class="file-outcome" data-outcome-for="outline" data-action="Install">Install</span></li>
+                <li><div><code>style-v1</code><small>Removed upstream · matches pinned copy</small></div><span class="file-outcome" data-outcome-for="style-v1">Keep</span></li>
+                <li><div><code>voice</code><small>Removed upstream · edited locally</small></div><span class="file-outcome">Keep local edit</span></li>
+              </ul>
+              <p class="tree-source">demo/tools</p>
+              <ul class="update-tree" aria-label="Skills from demo/tools" role="list">
+                <li><div><code>lint</code><small>Update available</small></div><span class="file-outcome" data-outcome-for="lint">Out of scope</span></li>
+              </ul>
+            </figure>
+          </div>
+          <div class="skills-evidence">
+            <p><strong>Update PRs</strong>
+              <a href="https://github.com/vercel-labs/skills/pull/2913">Source filter #2913</a>
+              <a href="https://github.com/vercel-labs/skills/pull/2897">Discovery #2897</a>
+              <a href="https://github.com/vercel-labs/skills/pull/2896">Pruning #2896</a>
+            </p>
+            <details>
+              <summary>7 more Skills CLI and API merges</summary>
+              <ul>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2916">Search for skills from code #2916</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2911">Inspect install status and agent paths #2911</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2910">Locate project and global lock files #2910</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2891">Select skills by glob pattern #2891</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2895">Run add and remove quietly #2895</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2912">Fill missing commit pins on restore #2912</a></li>
+                <li><a href="https://github.com/vercel-labs/skills/pull/2915">Report rate-limited discovery indexes #2915</a></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <div class="merge-notes">
+          <article>
+            <p class="field-label"><time datetime="2026-12-02T07:18:39+08:00">2 Dec 2026</time></p>
+            <h4>Inspect AI</h4>
+            <p>When one response in a Hugging Face batch ends early, generation now pads it with the tokenizer’s padding ID so the other responses can finish.</p>
+            <a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6855">Batch padding #6855</a>
+          </article>
+          <article>
+            <p class="field-label"><time datetime="2026-11-28T01:32:25Z">28 Nov 2026</time></p>
+            <h4>Kinetic</h4>
+            <p>If a GitHub profile lookup fails, the importer keeps its cursor on that page. The next attempt can pick up the same contributors or stargazers.</p>
+            <a href="https://github.com/tashfeenahmed/kinetic/pull/44">Retry the same page #44</a>
+          </article>
+          <article>
+            <p class="field-label"><time datetime="2026-10">Oct</time> – <time datetime="2026-11">Nov 2026</time></p>
+            <h4>Claude AI Music Skills</h4>
+            <p>A plugin manifest lets Codex discover the studio’s existing skills and launch its bundled MCP server. A second change updates its PDF reader to pypdf 6.21.4.</p>
+            <a href="https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/571">Codex manifest #571</a>
+            <a href="https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/597">PDF dependency #597</a>
+          </article>
+        </div>
+      </section>
+
+      <h3>Earlier contributions</h3>
       <ul class="contribution-list" role="list">
         <li class="contribution" data-contribution>
           <div>
             <p class="field-label">oh-my-openagent · #4370</p>
-            <h3>MiniMax Coding Plan fallback</h3>
+            <h4>MiniMax Coding Plan fallback</h4>
             <p>Added both MiniMax Coding Plan providers to the installer and model fallback chains for OpenCode.</p>
           </div>
           <div class="contribution-evidence">
@@ -484,7 +569,7 @@
         <li class="contribution" data-contribution>
           <div>
             <p class="field-label">CS-Base · #281</p>
-            <h3>When to use a hash index</h3>
+            <h4>When to use a hash index</h4>
             <p>Expanded the MySQL guide with the tradeoffs between hash indexes and B+ trees for equality lookups, ordering, and range queries.</p>
           </div>
           <div class="contribution-evidence">
@@ -495,7 +580,7 @@
         <li class="contribution" data-contribution>
           <div>
             <p class="field-label">YOLO-World · #216</p>
-            <h3>Batch inference in deployment</h3>
+            <h4>Batch inference in deployment</h4>
             <p>Reworked non-maximum suppression so the deployment path can handle batches of images.</p>
           </div>
           <div class="contribution-evidence">
@@ -506,7 +591,7 @@
         <li class="contribution" data-contribution>
           <div>
             <p class="field-label">gitlab-mcp · #345</p>
-            <h3>Configurable toolsets</h3>
+            <h4>Configurable toolsets</h4>
             <p>Added GitHub-style toolsets and filtering so operators can choose which GitLab tools to expose.</p>
           </div>
           <div class="contribution-evidence">
@@ -514,21 +599,10 @@
             <a class="text-link" href="https://github.com/zereight/gitlab-mcp/pull/345" aria-label="View merged gitlab-mcp pull request 345">View merged PR <span aria-hidden="true">↗</span></a>
           </div>
         </li>
-        <li class="contribution" data-contribution>
-          <div>
-            <p class="field-label">claude-ai-music-skills · #571</p>
-            <h3>Codex plugin for a music workflow</h3>
-            <p>Added a Codex plugin manifest that reuses the project's existing skills and launches its bundled MCP server.</p>
-          </div>
-          <div class="contribution-evidence">
-            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>"skills": "./skills/",</code></div>
-            <a class="text-link" href="https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/571" aria-label="View merged claude-ai-music-skills pull request 571">View merged PR <span aria-hidden="true">↗</span></a>
-          </div>
-        </li>
         <li class="contribution" id="torcheeg-layout" tabindex="-1" data-contribution>
           <div>
             <p class="field-label">TorchEEG · #107</p>
-            <h3>Flexible EEG plot layouts</h3>
+            <h4>Flexible EEG plot layouts</h4>
             <p>TorchEEG used to put every frequency band in a single row. This change lets users choose the number of rows and columns.</p>
           </div>
           <div class="contribution-evidence">
@@ -600,7 +674,7 @@
       </details>
       <details name="portfolio-faq">
         <summary>Where can I see his upstream contributions?</summary>
-        <p>The portfolio shows selected changes that maintainers merged, including a configurable EEG plot layout in TorchEEG. <a href="#contributions">Selected contributions</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
+        <p>The latest collection includes the Vercel Skills CLI and API, Hugging Face batch generation in Inspect AI, and GitHub import retries in Kinetic. <a href="#recent-merges">Explore recent merges</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
       </details>
     </section>
   </dialog>

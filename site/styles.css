@@ -834,7 +834,8 @@ figure {
   color: var(--muted);
 }
 
-.section h3 {
+.section h3,
+.contribution h4 {
   margin-block: 0.42rem 0.5rem;
   font-size: clamp(1.45rem, 2.8vw, 2.7rem);
   font-weight: 720;
@@ -1569,6 +1570,265 @@ figure {
   color: var(--accent);
 }
 
+.recent-merges {
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  margin-block-end: clamp(2.8rem, 6vw, 5.5rem);
+  scroll-margin-block-start: 1rem;
+}
+
+.recent-merges:focus-visible {
+  outline: none;
+}
+
+.recent-merges:focus-visible .merge-heading h3 {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+.merge-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.merge-heading h3 {
+  margin-block-end: 0;
+}
+
+.merge-heading > p,
+.update-controls > p:not(.field-label),
+.merge-notes article > p:not(.field-label) {
+  color: var(--muted);
+}
+
+.skills-case {
+  border: 1px solid var(--rule);
+  background: #eeeae2;
+}
+
+.update-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4.2vw, 4.5rem);
+  padding: clamp(1rem, 3.2vw, 3rem);
+}
+
+.update-controls h4 {
+  max-width: 18ch;
+  margin: 0.65rem 0;
+  font: 400 clamp(2.35rem, 4.1vw, 4.1rem) / 0.98 "Bebas Neue", Impact, sans-serif;
+  text-wrap: balance;
+}
+
+.update-controls > p {
+  max-width: 39ch;
+}
+
+#update-options {
+  min-inline-size: 0;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+#update-options legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 670;
+}
+
+#update-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#update-options input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: #315e50;
+}
+
+#update-options code {
+  display: inline-block;
+  margin-inline-end: 0.35rem;
+  font: 650 0.9rem / 1.4 var(--mono);
+}
+
+.update-preview {
+  min-width: 0;
+  padding: clamp(0.95rem, 2.4vw, 2rem);
+  color: #f0f3ed;
+  background: #1d332f;
+}
+
+.update-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.8rem;
+}
+
+.update-preview figcaption > span,
+.tree-source {
+  color: #b6d9c8;
+  font: 600 0.8rem / 1.4 var(--mono);
+}
+
+.sample-command {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-block: 0.8rem 1.2rem;
+  padding: 0.7rem;
+  background: #112520;
+  overflow-wrap: anywhere;
+}
+
+.sample-command > span {
+  color: #b6d9c8;
+}
+
+.sample-command code span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.sample-command code,
+.update-tree code {
+  font: 500 clamp(0.85rem, 1.05vw, 0.98rem) / 1.45 var(--mono);
+}
+
+.tree-source {
+  margin-block: 0.85rem 0.2rem;
+}
+
+.update-tree {
+  margin: 0 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.update-tree li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.32rem 0 0.32rem 1.1rem;
+  background: linear-gradient(#638076, #638076) left top / 1px 100% no-repeat;
+}
+
+.update-tree li:last-child {
+  background-size: 1px 1.08rem;
+}
+
+.update-tree li::before {
+  position: absolute;
+  inset: 1.04rem auto auto 0;
+  width: 0.75rem;
+  border-top: 1px solid #638076;
+  content: "";
+}
+
+.update-tree small {
+  display: block;
+  color: #c8d3cb;
+  font-size: 0.83rem;
+}
+
+.file-outcome {
+  padding: 0.14rem 0.4rem;
+  color: #d5ded8;
+  font: 600 clamp(0.75rem, 0.9vw, 0.85rem) / 1.4 var(--mono);
+}
+
+.file-outcome[data-action="Install"],
+.file-outcome[data-action="Update"] {
+  color: #12382b;
+  background: #bee0c8;
+}
+
+.file-outcome[data-action="Remove"] {
+  color: #512d22;
+  background: #f0ccba;
+}
+
+.skills-evidence {
+  padding-inline: clamp(1rem, 3.2vw, 3rem);
+  border-top: 1px solid var(--rule);
+  background: #f7f5f0;
+  font-size: 0.88rem;
+}
+
+.skills-evidence p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  padding-block: 0.85rem;
+}
+
+.skills-evidence details {
+  border-top: 1px solid var(--rule);
+}
+
+.skills-evidence summary {
+  width: fit-content;
+  padding-block: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.skills-evidence ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.65rem 1.5rem;
+  margin: 0;
+  padding: 0.3rem 0 1.1rem 1.1rem;
+}
+
+.merge-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2.5vw, 2.4rem);
+  margin-block-start: clamp(1.65rem, 3.5vw, 3.2rem);
+}
+
+.merge-notes article {
+  padding-block-start: 0.85rem;
+  border-top: 2px solid var(--ink);
+}
+
+.merge-notes h4 {
+  margin: 0.43rem 0;
+  font-size: clamp(1.2rem, 2.1vw, 1.9rem);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+.merge-notes a {
+  display: inline-block;
+  margin: 0.65rem 0.7rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+
+.recent-merges a:hover,
+.skills-evidence summary:hover {
+  color: var(--accent);
+}
+
 .contribution-list {
   margin: 0;
   padding: 0;
@@ -1588,7 +1848,7 @@ figure {
   border-bottom: 1px solid var(--rule);
 }
 
-.contribution h3 {
+.contribution h4 {
   font-size: clamp(1.25rem, 2.3vw, 2rem);
 }
 
@@ -1801,6 +2061,8 @@ figure {
   .research-grid,
   .publication,
   .contribution,
+  .update-workbench,
+  .merge-notes,
   .chapter-banner,
   .eeg-plots,
   .dialoglingo-conversation,

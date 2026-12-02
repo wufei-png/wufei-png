@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Start here:</strong>
   <a href="#selected-work">Selected work</a> ·
-  <a href="#merged-upstream-contributions">Merged contributions</a> ·
+  <a href="#merged-upstream-contributions">Recent upstream PRs</a> ·
   <a href="mailto:wufeii.sjtu@gmail.com">Email</a>
 </p>
 
@@ -26,6 +26,22 @@
 - **[review-agent-flow](https://github.com/wufei-png/review-agent-flow)** — GitLab human and AI review orchestration with program-owned publication. *Status: pilot not approved (no-go).* See its current implementation and canary boundaries before trying it.
 
 ## Merged upstream contributions
+
+**1 Oct – 2 Dec 2026** · 14 PRs merged across four open-source repositories. [Try the Skills update example on my portfolio →](https://wufei-png.github.io/wufei-png/#recent-merges)
+
+- **[vercel-labs/skills](https://github.com/vercel-labs/skills)** — Added a ranked search API, exposed where each agent reads an installed skill, and gave users finer control over which skills an update installs or removes.
+  <details>
+  <summary>Browse the 10 merged PRs by task</summary>
+  <p><strong>Find and inspect</strong> · <a href="https://github.com/vercel-labs/skills/pull/2916">Ranked search #2916</a> · <a href="https://github.com/vercel-labs/skills/pull/2911">Install status and agent paths #2911</a> · <a href="https://github.com/vercel-labs/skills/pull/2910">Lock file paths #2910</a></p>
+  <p><strong>Install and restore</strong> · <a href="https://github.com/vercel-labs/skills/pull/2891">Glob selection #2891</a> · <a href="https://github.com/vercel-labs/skills/pull/2895">Quiet add and remove #2895</a> · <a href="https://github.com/vercel-labs/skills/pull/2912">Missing commit pins #2912</a> · <a href="https://github.com/vercel-labs/skills/pull/2915">Rate-limit diagnostics #2915</a></p>
+  <p><strong>Update a collection</strong> · <a href="https://github.com/vercel-labs/skills/pull/2913">Filter by source #2913</a> · <a href="https://github.com/vercel-labs/skills/pull/2897">Discover additions #2897</a> · <a href="https://github.com/vercel-labs/skills/pull/2896">Prune verified deletions #2896</a></p>
+  </details>
+
+- **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)** — Fixed a Hugging Face batch failure when one response finishes early by using the tokenizer’s padding ID during generation. [#6855](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6855)
+- **[Kinetic](https://github.com/tashfeenahmed/kinetic)** — Preserved the import cursor when a GitHub profile lookup fails so a retry can pick up the same page of contributors or stargazers. [#44](https://github.com/tashfeenahmed/kinetic/pull/44)
+- **[Claude AI Music Skills](https://github.com/bitwize-music-studio/claude-ai-music-skills)** — Made Bitwize Music Studio’s skills and bundled MCP server discoverable in Codex and updated its PDF dependency. [Plugin manifest #571](https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/571) · [pypdf 6.21.4 #597](https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/597)
+
+### Earlier contributions
 
 - **[YOLO-World](https://github.com/AILab-CVC/YOLO-World)** — Deployment and inference fixes covering operator export, optional text input, batched NMS, and detection counts ([#174](https://github.com/AILab-CVC/YOLO-World/pull/174), [#211](https://github.com/AILab-CVC/YOLO-World/pull/211), [#216](https://github.com/AILab-CVC/YOLO-World/pull/216), [#297](https://github.com/AILab-CVC/YOLO-World/pull/297)).
 - **[TorchEEG](https://github.com/torcheeg/torcheeg)** — Tensor-safety and visualization fixes plus FACED dataset support ([#106](https://github.com/torcheeg/torcheeg/pull/106), [#107](https://github.com/torcheeg/torcheeg/pull/107), [#108](https://github.com/torcheeg/torcheeg/pull/108)).

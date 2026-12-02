@@ -241,6 +241,166 @@
       ]
     },
     {
+      "id": "vercel-skills",
+      "category": "upstream",
+      "name": "Vercel Skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "claim": "Added ranked skill search, install status and lock paths in the API, CLI selectors and diagnostics, lock restoration, and source-aware updates with discovery and pruning.",
+      "visibility": "public",
+      "verified_on": "2026-12-02",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2916",
+          "title": "feat(api): expose skill search",
+          "author": "wufei-png",
+          "merged_at": "2026-12-02T02:03:26Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2911",
+          "title": "feat(api): report installed skill status and targets",
+          "author": "wufei-png",
+          "merged_at": "2026-12-02T02:02:16Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2910",
+          "title": "feat(api): return lock file paths from listSkills",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T23:27:10Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2891",
+          "title": "feat(add): support glob skill selectors",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T06:25:27Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2895",
+          "title": "feat(cli): add quiet mode for add and remove",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T06:04:49Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2912",
+          "title": "feat(install): record missing commit pins when restoring from the lock",
+          "author": "wufei-png",
+          "merged_at": "2026-12-02T00:04:19Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2915",
+          "title": "fix(well-known): report rate-limited discovery indexes",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T23:31:19Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2913",
+          "title": "feat(update): filter skills by source",
+          "author": "wufei-png",
+          "merged_at": "2026-12-02T00:05:05Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2897",
+          "title": "feat(update): optionally install newly discovered skills",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T05:24:14Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2896",
+          "title": "feat(update): optionally prune verified deleted skills",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T06:16:02Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "portfolio-exhibit",
+          "url": "https://wufei-png.github.io/wufei-png/#recent-merges"
+        }
+      ]
+    },
+    {
+      "id": "inspect-ai",
+      "category": "upstream",
+      "name": "Inspect AI",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "claim": "Used the tokenizer's padding ID during Hugging Face generation to handle an early finish within a batch.",
+      "visibility": "public",
+      "verified_on": "2026-12-02",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6855",
+          "title": "fix(hf): avoid failures when a batched response ends early",
+          "author": "wufei-png",
+          "merged_at": "2026-12-01T23:18:39Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "kinetic",
+      "category": "upstream",
+      "name": "Kinetic",
+      "url": "https://github.com/tashfeenahmed/kinetic",
+      "claim": "Kept the page cursor in place when a GitHub profile lookup fails during contributor or stargazer imports.",
+      "visibility": "public",
+      "verified_on": "2026-12-02",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/tashfeenahmed/kinetic/pull/44",
+          "title": "Handle GitHub profile lookup failures",
+          "author": "wufei-png",
+          "merged_at": "2026-11-28T01:32:25Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "claude-ai-music-skills",
+      "category": "upstream",
+      "name": "Claude AI Music Skills",
+      "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills",
+      "claim": "Added Codex plugin discovery for existing skills and the bundled MCP server and updated pypdf to 6.21.4.",
+      "visibility": "public",
+      "verified_on": "2026-12-02",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/571",
+          "title": "feat(codex): add portable plugin discovery manifest",
+          "author": "wufei-png",
+          "merged_at": "2026-10-13T13:21:27Z",
+          "base_ref": "develop"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/597",
+          "title": "chore(deps): update pypdf to 6.21.4",
+          "author": "wufei-png",
+          "merged_at": "2026-11-10T23:32:03Z",
+          "base_ref": "develop"
+        }
+      ]
+    },
+    {
       "id": "oakink",
       "category": "research",
       "name": "OakInk",
