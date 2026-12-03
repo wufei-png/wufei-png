@@ -245,10 +245,18 @@
       "category": "upstream",
       "name": "Vercel Skills",
       "url": "https://github.com/vercel-labs/skills",
-      "claim": "Added ranked skill search, install status and lock paths in the API, CLI selectors and diagnostics, lock restoration, and source-aware updates with discovery and pruning.",
+      "claim": "Added ranked skill search, install status and lock paths in the API, CLI selectors and diagnostics, lock restoration, source-aware updates with discovery and pruning, and compatible target selection for global updates.",
       "visibility": "public",
-      "verified_on": "2026-12-02",
+      "verified_on": "2026-12-03",
       "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/vercel-labs/skills/pull/2634",
+          "title": "fix(update): skip unsupported automatic global targets",
+          "author": "wufei-png",
+          "merged_at": "2026-12-02T04:15:11Z",
+          "base_ref": "main"
+        },
         {
           "kind": "merged-pr",
           "url": "https://github.com/vercel-labs/skills/pull/2916",

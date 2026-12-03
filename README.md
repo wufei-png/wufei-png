@@ -27,12 +27,12 @@
 
 ## Merged upstream contributions
 
-**1 Oct – 2 Dec 2026** · 14 PRs merged across four open-source repositories. [Try the Skills update example on my portfolio →](https://wufei-png.github.io/wufei-png/#recent-merges)
+**1 Oct – 2 Dec 2026** · 15 PRs merged across four open-source repositories. [Try the Skills update example on my portfolio →](https://wufei-png.github.io/wufei-png/#recent-merges)
 
-- **[vercel-labs/skills](https://github.com/vercel-labs/skills)** — Added a ranked search API, exposed where each agent reads an installed skill, and gave users finer control over which skills an update installs or removes.
+- **[vercel-labs/skills](https://github.com/vercel-labs/skills)** — Built APIs for ranked search and installed-skill status, and improved updates across agents. [Search #2916](https://github.com/vercel-labs/skills/pull/2916) · [Status and targets #2911](https://github.com/vercel-labs/skills/pull/2911) · [Global update fix #2634](https://github.com/vercel-labs/skills/pull/2634)
   <details>
-  <summary>Browse the 10 merged PRs by task</summary>
-  <p><strong>Find and inspect</strong> · <a href="https://github.com/vercel-labs/skills/pull/2916">Ranked search #2916</a> · <a href="https://github.com/vercel-labs/skills/pull/2911">Install status and agent paths #2911</a> · <a href="https://github.com/vercel-labs/skills/pull/2910">Lock file paths #2910</a></p>
+  <summary>Browse 8 more merged PRs</summary>
+  <p><strong>Find and inspect</strong> · <a href="https://github.com/vercel-labs/skills/pull/2910">Lock file paths #2910</a></p>
   <p><strong>Install and restore</strong> · <a href="https://github.com/vercel-labs/skills/pull/2891">Glob selection #2891</a> · <a href="https://github.com/vercel-labs/skills/pull/2895">Quiet add and remove #2895</a> · <a href="https://github.com/vercel-labs/skills/pull/2912">Missing commit pins #2912</a> · <a href="https://github.com/vercel-labs/skills/pull/2915">Rate-limit diagnostics #2915</a></p>
   <p><strong>Update a collection</strong> · <a href="https://github.com/vercel-labs/skills/pull/2913">Filter by source #2913</a> · <a href="https://github.com/vercel-labs/skills/pull/2897">Discover additions #2897</a> · <a href="https://github.com/vercel-labs/skills/pull/2896">Prune verified deletions #2896</a></p>
   </details>

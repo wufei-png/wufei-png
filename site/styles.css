@@ -1765,6 +1765,37 @@ figure {
   background: #f0ccba;
 }
 
+.global-update {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4.2vw, 4.5rem);
+  padding: clamp(1rem, 3.2vw, 3rem);
+  border-top: 1px solid var(--rule);
+  background: #e2e7dc;
+}
+
+.global-update-copy h4 {
+  max-width: 22ch;
+  margin: 0.55rem 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.global-update-copy > p:not(.field-label) {
+  max-width: 43ch;
+  color: var(--muted);
+}
+
+.global-update-copy > a {
+  display: inline-block;
+  margin-block-start: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
 .skills-evidence {
   padding-inline: clamp(1rem, 3.2vw, 3rem);
   border-top: 1px solid var(--rule);
@@ -1777,6 +1808,10 @@ figure {
   flex-wrap: wrap;
   gap: 0.35rem 1.15rem;
   padding-block: 0.85rem;
+}
+
+.skills-evidence p + p {
+  border-top: 1px solid var(--rule);
 }
 
 .skills-evidence details {
@@ -2062,6 +2097,7 @@ figure {
   .publication,
   .contribution,
   .update-workbench,
+  .global-update,
   .merge-notes,
   .chapter-banner,
   .eeg-plots,
