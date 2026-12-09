@@ -141,9 +141,11 @@ class ProfileContractTests(unittest.TestCase):
     def test_merged_proof_cannot_be_missing_or_only_closed(self):
         entry = next(e for e in self.registry["entries"] if e["category"] == "upstream")
         source = entry["evidence"][0]
+        readme = self.root / "README.md"
+        original = readme.read_text()
         self.change_readme(source["url"], entry["url"])
         self.assert_rejected("merged-pr link is missing")
-        self.change_readme(entry["url"] + "),", source["url"] + "),")
+        readme.write_text(original)
         source.pop("merged_at")
         source["state"] = "closed"
         self.write_registry()

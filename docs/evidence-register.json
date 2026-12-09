@@ -143,100 +143,41 @@
       "limits": "The 2026-09-21 canary has receipts for some paths; commit-write recovery remains incomplete and pilot approval is no-go."
     },
     {
-      "id": "yolo-world",
+      "id": "oh-my-codex",
       "category": "upstream",
-      "name": "YOLO-World",
-      "url": "https://github.com/AILab-CVC/YOLO-World",
-      "claim": "Operator export, optional text input, batched NMS, and detection-count fixes.",
+      "name": "oh-my-codex",
+      "url": "https://github.com/Yeachan-Heo/oh-my-codex",
+      "claim": "Reconciled missing team task events, preserved concurrent configuration edits during launch repair, and cleaned up plugin subprocesses on POSIX hook timeouts.",
       "visibility": "public",
-      "verified_on": "2026-09-30",
+      "verified_on": "2026-12-09",
       "evidence": [
         {
           "kind": "merged-pr",
-          "url": "https://github.com/AILab-CVC/YOLO-World/pull/174",
+          "url": "https://github.com/Yeachan-Heo/oh-my-codex/pull/4379",
+          "title": "fix(team): reconcile terminal task events after partial failures",
           "author": "wufei-png",
-          "merged_at": "2024-03-26T04:23:57Z"
+          "merged_at": "2026-12-08T19:51:43Z",
+          "base_ref": "dev"
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/AILab-CVC/YOLO-World/pull/211",
+          "url": "https://github.com/Yeachan-Heo/oh-my-codex/pull/4367",
+          "title": "fix(config): preserve concurrent edits during launch repair",
           "author": "wufei-png",
-          "merged_at": "2024-04-19T07:22:36Z"
+          "merged_at": "2026-12-08T17:40:21Z",
+          "base_ref": "dev"
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/AILab-CVC/YOLO-World/pull/216",
+          "url": "https://github.com/Yeachan-Heo/oh-my-codex/pull/4382",
+          "title": "fix(hooks): clean up owned plugin descendants on timeout",
           "author": "wufei-png",
-          "merged_at": "2024-04-16T14:47:41Z"
+          "merged_at": "2026-12-08T19:50:59Z",
+          "base_ref": "dev"
         },
         {
-          "kind": "merged-pr",
-          "url": "https://github.com/AILab-CVC/YOLO-World/pull/297",
-          "author": "wufei-png",
-          "merged_at": "2024-05-16T12:08:58Z"
-        }
-      ]
-    },
-    {
-      "id": "torcheeg",
-      "category": "upstream",
-      "name": "TorchEEG",
-      "url": "https://github.com/torcheeg/torcheeg",
-      "claim": "Tensor-safety and visualization fixes plus FACED dataset support.",
-      "visibility": "public",
-      "verified_on": "2026-09-30",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/torcheeg/torcheeg/pull/106",
-          "author": "wufei-png",
-          "merged_at": "2024-05-02T14:27:36Z"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/torcheeg/torcheeg/pull/107",
-          "author": "wufei-png",
-          "merged_at": "2024-05-03T06:58:51Z"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/torcheeg/torcheeg/pull/108",
-          "author": "wufei-png",
-          "merged_at": "2024-05-06T13:15:33Z"
-        }
-      ]
-    },
-    {
-      "id": "sk2torch",
-      "category": "upstream",
-      "name": "sk2torch",
-      "url": "https://github.com/unixpickle/sk2torch",
-      "claim": "Dtype compatibility for support-vector inference.",
-      "visibility": "public",
-      "verified_on": "2026-09-30",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/unixpickle/sk2torch/pull/2",
-          "author": "wufei-png",
-          "merged_at": "2024-05-15T02:30:09Z"
-        }
-      ]
-    },
-    {
-      "id": "gitlab-mcp",
-      "category": "upstream",
-      "name": "gitlab-mcp",
-      "url": "https://github.com/zereight/gitlab-mcp",
-      "claim": "GitHub-style toolsets and configurable tool filtering.",
-      "visibility": "public",
-      "verified_on": "2026-09-30",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/zereight/gitlab-mcp/pull/345",
-          "author": "wufei-png",
-          "merged_at": "2026-02-18T14:27:39Z"
+          "kind": "merged-pr-search",
+          "url": "https://github.com/Yeachan-Heo/oh-my-codex/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
         }
       ]
     },
@@ -245,18 +186,10 @@
       "category": "upstream",
       "name": "Vercel Skills",
       "url": "https://github.com/vercel-labs/skills",
-      "claim": "Added ranked skill search, install status and lock paths in the API, CLI selectors and diagnostics, lock restoration, source-aware updates with discovery and pruning, and compatible target selection for global updates.",
+      "claim": "Exposed ranked search, install status, and per-agent paths in the API, and supported single-skill selectors in well-known collection URLs.",
       "visibility": "public",
-      "verified_on": "2026-12-03",
+      "verified_on": "2026-12-09",
       "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2634",
-          "title": "fix(update): skip unsupported automatic global targets",
-          "author": "wufei-png",
-          "merged_at": "2026-12-02T04:15:11Z",
-          "base_ref": "main"
-        },
         {
           "kind": "merged-pr",
           "url": "https://github.com/vercel-labs/skills/pull/2916",
@@ -275,71 +208,57 @@
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2910",
-          "title": "feat(api): return lock file paths from listSkills",
+          "url": "https://github.com/vercel-labs/skills/pull/2921",
+          "title": "feat(add): select a skill from a well-known URL fragment",
           "author": "wufei-png",
-          "merged_at": "2026-12-01T23:27:10Z",
+          "merged_at": "2026-12-04T01:29:01Z",
           "base_ref": "main"
         },
         {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2891",
-          "title": "feat(add): support glob skill selectors",
-          "author": "wufei-png",
-          "merged_at": "2026-12-01T06:25:27Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2895",
-          "title": "feat(cli): add quiet mode for add and remove",
-          "author": "wufei-png",
-          "merged_at": "2026-12-01T06:04:49Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2912",
-          "title": "feat(install): record missing commit pins when restoring from the lock",
-          "author": "wufei-png",
-          "merged_at": "2026-12-02T00:04:19Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2915",
-          "title": "fix(well-known): report rate-limited discovery indexes",
-          "author": "wufei-png",
-          "merged_at": "2026-12-01T23:31:19Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2913",
-          "title": "feat(update): filter skills by source",
-          "author": "wufei-png",
-          "merged_at": "2026-12-02T00:05:05Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2897",
-          "title": "feat(update): optionally install newly discovered skills",
-          "author": "wufei-png",
-          "merged_at": "2026-12-01T05:24:14Z",
-          "base_ref": "main"
-        },
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2896",
-          "title": "feat(update): optionally prune verified deleted skills",
-          "author": "wufei-png",
-          "merged_at": "2026-12-01T06:16:02Z",
-          "base_ref": "main"
+          "kind": "merged-pr-search",
+          "url": "https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
         },
         {
           "kind": "portfolio-exhibit",
           "url": "https://wufei-png.github.io/wufei-png/#recent-merges"
+        }
+      ]
+    },
+    {
+      "id": "docker-agent",
+      "category": "upstream",
+      "name": "Docker Agent",
+      "url": "https://github.com/docker/docker-agent",
+      "claim": "Excluded superseded stream attempts from resumed prompts while retaining attempts in session storage.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/docker/docker-agent/pull/5101",
+          "title": "fix(runtime): skip superseded stream attempts in resumed prompts",
+          "author": "wufei-png",
+          "merged_at": "2026-12-08T15:56:49Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "labs-molt",
+      "category": "upstream",
+      "name": "NVIDIA NeMo labs-molt",
+      "url": "https://github.com/NVIDIA-NeMo/labs-molt",
+      "claim": "Excluded sampler-added copies from distributed supervised fine-tuning evaluation loss.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/NVIDIA-NeMo/labs-molt/pull/315",
+          "title": "fix(sft): count each eval row once across ranks",
+          "author": "wufei-png",
+          "merged_at": "2026-12-08T04:56:33Z",
+          "base_ref": "main"
         }
       ]
     },
@@ -350,7 +269,7 @@
       "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
       "claim": "Used the tokenizer's padding ID during Hugging Face generation to handle an early finish within a batch.",
       "visibility": "public",
-      "verified_on": "2026-12-02",
+      "verified_on": "2026-12-09",
       "evidence": [
         {
           "kind": "merged-pr",
@@ -363,48 +282,117 @@
       ]
     },
     {
-      "id": "kinetic",
-      "category": "upstream",
-      "name": "Kinetic",
-      "url": "https://github.com/tashfeenahmed/kinetic",
-      "claim": "Kept the page cursor in place when a GitHub profile lookup fails during contributor or stargazer imports.",
-      "visibility": "public",
-      "verified_on": "2026-12-02",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/tashfeenahmed/kinetic/pull/44",
-          "title": "Handle GitHub profile lookup failures",
-          "author": "wufei-png",
-          "merged_at": "2026-11-28T01:32:25Z",
-          "base_ref": "main"
-        }
-      ]
-    },
-    {
       "id": "claude-ai-music-skills",
       "category": "upstream",
       "name": "Claude AI Music Skills",
       "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills",
-      "claim": "Added Codex plugin discovery for existing skills and the bundled MCP server and updated pypdf to 6.21.4.",
+      "claim": "Ported setup, startup, and album resume workflows to Codex, including read-only inspection when MCP is offline.",
       "visibility": "public",
-      "verified_on": "2026-12-02",
+      "verified_on": "2026-12-09",
       "evidence": [
         {
           "kind": "merged-pr",
-          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/571",
-          "title": "feat(codex): add portable plugin discovery manifest",
+          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/645",
+          "title": "feat(codex): make setup, startup and album resume portable",
           "author": "wufei-png",
-          "merged_at": "2026-10-13T13:21:27Z",
+          "merged_at": "2026-12-08T22:08:53Z",
           "base_ref": "develop"
         },
         {
+          "kind": "merged-pr-search",
+          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
+        }
+      ]
+    },
+    {
+      "id": "yolo-world",
+      "category": "upstream",
+      "name": "YOLO-World",
+      "url": "https://github.com/AILab-CVC/YOLO-World",
+      "claim": "Enabled batched non-maximum suppression for deployment inference.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
           "kind": "merged-pr",
-          "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/597",
-          "title": "chore(deps): update pypdf to 6.21.4",
+          "url": "https://github.com/AILab-CVC/YOLO-World/pull/216",
+          "title": "refactor the nms operation used in DeployModel to fix bug and support batch inference",
           "author": "wufei-png",
-          "merged_at": "2026-11-10T23:32:03Z",
-          "base_ref": "develop"
+          "merged_at": "2024-04-16T14:47:41Z",
+          "base_ref": "master"
+        },
+        {
+          "kind": "merged-pr-search",
+          "url": "https://github.com/AILab-CVC/YOLO-World/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
+        }
+      ]
+    },
+    {
+      "id": "torcheeg",
+      "category": "upstream",
+      "name": "TorchEEG",
+      "url": "https://github.com/torcheeg/torcheeg",
+      "claim": "Added configurable EEG plot layouts and FACED dataset support.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/torcheeg/torcheeg/pull/107",
+          "title": "feat: support dynamic shape for plot_feature_topomap",
+          "author": "wufei-png",
+          "merged_at": "2024-05-03T06:58:51Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/torcheeg/torcheeg/pull/108",
+          "title": "Wf/add faced dataset",
+          "author": "wufei-png",
+          "merged_at": "2024-05-06T13:15:33Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr-search",
+          "url": "https://github.com/torcheeg/torcheeg/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
+        }
+      ]
+    },
+    {
+      "id": "oh-my-openagent",
+      "category": "upstream",
+      "name": "oh-my-openagent",
+      "url": "https://github.com/code-yeongyu/oh-my-openagent",
+      "claim": "Added MiniMax Coding Plan providers to the OpenCode installer and model fallback chains.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/code-yeongyu/oh-my-openagent/pull/4370",
+          "title": "feat(cli,model-core): add MiniMax Coding Plan fallback support",
+          "author": "wufei-png",
+          "merged_at": "2026-06-04T05:26:24Z",
+          "base_ref": "dev"
+        }
+      ]
+    },
+    {
+      "id": "gitlab-mcp",
+      "category": "upstream",
+      "name": "gitlab-mcp",
+      "url": "https://github.com/zereight/gitlab-mcp",
+      "claim": "Added GitHub-style toolsets and configurable tool filtering.",
+      "visibility": "public",
+      "verified_on": "2026-12-09",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/zereight/gitlab-mcp/pull/345",
+          "title": "feat: add GitHub-style toolset and tool filtering (GITLAB_TOOLSETS, GITLAB_TOOLS)",
+          "author": "wufei-png",
+          "merged_at": "2026-02-18T14:27:39Z",
+          "base_ref": "main"
         }
       ]
     },
