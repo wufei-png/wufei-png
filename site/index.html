@@ -454,7 +454,7 @@
         <div class="chapter-copy">
           <p class="chapter-topic">Open source · Merged pull requests</p>
           <h2 id="contributions-title">Contributions</h2>
-          <p class="chapter-description">Changes to recover interrupted agent runs, make skills easier to find and install, and keep model evaluation reliable.</p>
+          <p class="chapter-description">Fixes for interrupted agent runs, skill installation, slide exports and model evaluation.</p>
           <div class="chapter-links">
             <a class="text-link" href="#recent-merges">Explore recent merges <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="#torcheeg-layout">Compare EEG layouts <span aria-hidden="true">↓</span></a>
@@ -476,10 +476,10 @@
       <section class="recent-merges" id="recent-merges" tabindex="-1" aria-labelledby="recent-merges-title">
         <header class="merge-heading">
           <div>
-            <p class="field-label"><time datetime="2026-12-01">1</time>–<time datetime="2026-12-09">9 Dec 2026</time></p>
+            <p class="field-label"><time datetime="2026-12-01">1</time>–<time datetime="2026-12-16">16 Dec 2026</time></p>
             <h3 id="recent-merges-title">Recent merges</h3>
           </div>
-          <p><strong>48</strong> merged PRs across <strong>13</strong> public repositories</p>
+          <p><strong>128</strong> merged PRs across <strong>21</strong> public upstream repositories</p>
         </header>
 
         <div class="featured-merges">
@@ -498,17 +498,52 @@
           <article class="merge-feature merge-feature-skills" aria-labelledby="skills-merges-title">
             <p class="field-label"><a href="https://github.com/vercel-labs/skills">Vercel Skills</a></p>
             <h4 id="skills-merges-title">Find and install agent skills</h4>
-            <p>The API ranks search results and reports where each agent reads an installed skill. Links to well-known collections can select a single skill.</p>
+            <p>The API ranks search results and stops a canceled install before writing files. Global updates now refresh each agent’s copy of a skill.</p>
             <ul class="featured-prs" role="list">
               <li><a href="https://github.com/vercel-labs/skills/pull/2916"><span>Expose ranked skill search</span><span class="pr-number">#2916</span></a></li>
-              <li><a href="https://github.com/vercel-labs/skills/pull/2911"><span>Report install status and agent paths</span><span class="pr-number">#2911</span></a></li>
-              <li><a href="https://github.com/vercel-labs/skills/pull/2921"><span>Install one skill from a direct link</span><span class="pr-number">#2921</span></a></li>
+              <li><a href="https://github.com/vercel-labs/skills/pull/3070"><span>Cancel before writing files</span><span class="pr-number">#3070</span></a></li>
+              <li><a href="https://github.com/vercel-labs/skills/pull/3091"><span>Keep global copies in sync</span><span class="pr-number">#3091</span></a></li>
             </ul>
             <a class="merge-archive" href="https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png" aria-label="All my merged PRs in Vercel Skills">All my merged PRs <span aria-hidden="true">↗</span></a>
           </article>
         </div>
 
         <div class="merge-notes">
+          <article>
+            <p class="field-label">Slidev</p>
+            <h4>Export only the slides you select</h4>
+            <p>A partial export could include the whole deck or leak speaker notes from skipped slides. Exports now respect the selection, and PDF contents links jump to the right slides.</p>
+            <div class="merge-note-links">
+              <a href="https://github.com/slidevjs/slidev/pull/2938">PDF range #2938 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/slidevjs/slidev/pull/2960">PNG and PPTX #2960 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/slidevjs/slidev/pull/2976">PDF links #2976 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <p class="field-label">Agent of Empires</p>
+            <h4>Retry a prompt without running it twice</h4>
+            <p>If a reply gets lost, retrying the same prompt no longer starts a second turn. Clearing the queue removes only the prompts selected when the action began.</p>
+            <div class="merge-note-links">
+              <a href="https://github.com/agent-of-empires/agent-of-empires/pull/6814">Prompt retries #6814 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/agent-of-empires/agent-of-empires/pull/6813">Queue clearing #6813 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <p class="field-label">FastMCP</p>
+            <h4>Report a lost connection</h4>
+            <p>When an HTTP connection drops, the subscriber now receives an error instead of seeing the event stream end normally.</p>
+            <div class="merge-note-links">
+              <a href="https://github.com/PrefectHQ/fastmcp/pull/7039">Push subscriptions #7039 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article>
+            <p class="field-label">PocketRL</p>
+            <h4>Make room for rollout and recovery</h4>
+            <p>The paper-7b recipe now reserves enough GPU memory for vLLM to generate rollouts and restore its key-value cache after a training update on a single RTX 4090.</p>
+            <div class="merge-note-links">
+              <a href="https://github.com/dualverse-ai/pocketrl/pull/11">Memory budget #11 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
           <article>
             <p class="field-label">Docker Agent</p>
             <h4>Resume a streamed session</h4>
@@ -693,7 +728,7 @@
       </details>
       <details name="portfolio-faq">
         <summary>Where can I see his upstream contributions?</summary>
-        <p>The portfolio includes agent recovery in oh-my-codex, skill search and installation in Vercel Skills, and fixes for streamed sessions and model evaluation. <a href="#recent-merges">Explore recent merges</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
+        <p>Examples include prompt retries in Agent of Empires, global updates in Vercel Skills and PDF exports in Slidev. <a href="#recent-merges">Explore recent merges</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
       </details>
     </section>
   </dialog>

@@ -27,12 +27,16 @@
 
 ## Merged upstream contributions
 
-**1–9 Dec 2026** · 48 PRs merged across 13 public upstream repositories. [Explore the selected changes on my portfolio ↗](https://wufei-png.github.io/wufei-png/#recent-merges)
+**1–16 Dec 2026** · 128 PRs merged across 21 public upstream repositories. [Explore the selected changes on my portfolio ↗](https://wufei-png.github.io/wufei-png/#recent-merges)
 
 - **[oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)** — Recovered missing team task events, preserved concurrent config edits during launch repair, and cleaned up plugin subprocesses after POSIX hook timeouts.<br>
   [Task recovery #4379](https://github.com/Yeachan-Heo/oh-my-codex/pull/4379) · [Config repair #4367](https://github.com/Yeachan-Heo/oh-my-codex/pull/4367) · [Hook cleanup #4382](https://github.com/Yeachan-Heo/oh-my-codex/pull/4382) · [All my oh-my-codex merges ↗](https://github.com/Yeachan-Heo/oh-my-codex/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
-- **[Vercel Skills](https://github.com/vercel-labs/skills)** — Exposed ranked search, installation status, and per-agent paths through the API, and enabled direct links that install one skill from a collection.<br>
-  [Search #2916](https://github.com/vercel-labs/skills/pull/2916) · [Status and paths #2911](https://github.com/vercel-labs/skills/pull/2911) · [Single-skill links #2921](https://github.com/vercel-labs/skills/pull/2921) · [All my Vercel Skills merges ↗](https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
+- **[Vercel Skills](https://github.com/vercel-labs/skills)** — Added ranked search to the API, stopped canceled installs before they write files, and preserved copy mode for global skill updates.<br>
+  [Search #2916](https://github.com/vercel-labs/skills/pull/2916) · [Cancellation #3070](https://github.com/vercel-labs/skills/pull/3070) · [Global updates #3091](https://github.com/vercel-labs/skills/pull/3091) · [All my Vercel Skills merges ↗](https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
+- **[Slidev](https://github.com/slidevjs/slidev)** — Fixed slide ranges in PDF, PNG and PowerPoint exports and restored links in the PDF table of contents. [PDF range #2938](https://github.com/slidevjs/slidev/pull/2938) · [PNG and PPTX #2960](https://github.com/slidevjs/slidev/pull/2960) · [PDF links #2976](https://github.com/slidevjs/slidev/pull/2976)
+- **[Agent of Empires](https://github.com/agent-of-empires/agent-of-empires)** — Prevented duplicate agent turns on retry and kept new prompts safe when clearing the queue. [Prompt retries #6814](https://github.com/agent-of-empires/agent-of-empires/pull/6814) · [Queue clearing #6813](https://github.com/agent-of-empires/agent-of-empires/pull/6813)
+- **[FastMCP](https://github.com/PrefectHQ/fastmcp)** — Made HTTP disconnects visible to push subscribers. [Push subscriptions #7039](https://github.com/PrefectHQ/fastmcp/pull/7039)
+- **[PocketRL](https://github.com/dualverse-ai/pocketrl)** — Adjusted the vLLM memory budget for the paper-7b recipe on a single RTX 4090. [Memory budget #11](https://github.com/dualverse-ai/pocketrl/pull/11)
 - **[Docker Agent](https://github.com/docker/docker-agent)** — Kept superseded partial replies out of the prompt when a streamed session resumes. [#5101](https://github.com/docker/docker-agent/pull/5101)
 - **[NVIDIA NeMo labs-molt](https://github.com/NVIDIA-NeMo/labs-molt)** — Prevented sampler-added copies from skewing distributed fine-tuning evaluation loss. [#315](https://github.com/NVIDIA-NeMo/labs-molt/pull/315)
 - **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)** — Fixed Hugging Face batch generation when an early finish exposed mismatched padding IDs. [#6855](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6855)

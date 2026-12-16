@@ -186,9 +186,9 @@
       "category": "upstream",
       "name": "Vercel Skills",
       "url": "https://github.com/vercel-labs/skills",
-      "claim": "Exposed ranked search, install status, and per-agent paths in the API, and supported single-skill selectors in well-known collection URLs.",
+      "claim": "Added ranked search to the API, stopped canceled installs before they write files, and preserved copy mode for global skill updates.",
       "visibility": "public",
-      "verified_on": "2026-12-09",
+      "verified_on": "2026-12-16",
       "evidence": [
         {
           "kind": "merged-pr",
@@ -200,18 +200,18 @@
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2911",
-          "title": "feat(api): report installed skill status and targets",
+          "url": "https://github.com/vercel-labs/skills/pull/3070",
+          "title": "fix(api): honor cancellation in the install start callback",
           "author": "wufei-png",
-          "merged_at": "2026-12-02T02:02:16Z",
+          "merged_at": "2026-12-15T02:41:15Z",
           "base_ref": "main"
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/2921",
-          "title": "feat(add): select a skill from a well-known URL fragment",
+          "url": "https://github.com/vercel-labs/skills/pull/3091",
+          "title": "fix(api): preserve copy mode for global well-known skills",
           "author": "wufei-png",
-          "merged_at": "2026-12-04T01:29:01Z",
+          "merged_at": "2026-12-15T02:41:08Z",
           "base_ref": "main"
         },
         {
@@ -221,6 +221,106 @@
         {
           "kind": "portfolio-exhibit",
           "url": "https://wufei-png.github.io/wufei-png/#recent-merges"
+        }
+      ]
+    },
+    {
+      "id": "slidev",
+      "category": "upstream",
+      "name": "Slidev",
+      "url": "https://github.com/slidevjs/slidev",
+      "claim": "Fixed slide ranges in PDF, PNG and PowerPoint exports and restored links in the PDF table of contents.",
+      "visibility": "public",
+      "verified_on": "2026-12-16",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/slidevjs/slidev/pull/2938",
+          "title": "fix(export): honor the selected range in one-piece PDFs",
+          "author": "wufei-png",
+          "merged_at": "2026-12-14T01:45:59Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/slidevjs/slidev/pull/2960",
+          "title": "fix(client): respect the selected slides in browser exports",
+          "author": "wufei-png",
+          "merged_at": "2026-12-15T02:26:02Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/slidevjs/slidev/pull/2976",
+          "title": "fix(client): link printed table of contents entries to slide anchors",
+          "author": "wufei-png",
+          "merged_at": "2026-12-15T09:37:02Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "agent-of-empires",
+      "category": "upstream",
+      "name": "Agent of Empires",
+      "url": "https://github.com/agent-of-empires/agent-of-empires",
+      "claim": "Prevented duplicate agent turns on retry and kept new prompts safe when clearing the queue.",
+      "visibility": "public",
+      "verified_on": "2026-12-16",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/agent-of-empires/agent-of-empires/pull/6814",
+          "title": "fix(acp): make prompt retries idempotent",
+          "author": "wufei-png",
+          "merged_at": "2026-12-13T23:16:28Z",
+          "base_ref": "main"
+        },
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/agent-of-empires/agent-of-empires/pull/6813",
+          "title": "fix(acp): scope queue clears to selected prompt ids",
+          "author": "wufei-png",
+          "merged_at": "2026-12-15T20:49:12Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "fastmcp",
+      "category": "upstream",
+      "name": "FastMCP",
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "claim": "Made HTTP disconnects visible to push subscribers.",
+      "visibility": "public",
+      "verified_on": "2026-12-16",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/PrefectHQ/fastmcp/pull/7039",
+          "title": "fix(events): surface HTTP disconnects in push subscriptions",
+          "author": "wufei-png",
+          "merged_at": "2026-12-14T13:35:49Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "pocketrl",
+      "category": "upstream",
+      "name": "PocketRL",
+      "url": "https://github.com/dualverse-ai/pocketrl",
+      "claim": "Adjusted the vLLM memory budget for the paper-7b recipe on a single RTX 4090.",
+      "visibility": "public",
+      "verified_on": "2026-12-16",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/dualverse-ai/pocketrl/pull/11",
+          "title": "fix: size the paper-7b vLLM budget for rollout and KV restoration",
+          "author": "wufei-png",
+          "merged_at": "2026-12-14T07:58:17Z",
+          "base_ref": "main"
         }
       ]
     },
