@@ -1,4 +1,4 @@
-{"asOf":"2026-12-16","items":[
+{"asOf": "2026-12-16", "syncedAt": "2026-12-16T18:02:03+00:00", "items":[
 {"repo": "slidevjs/slidev", "number": 3000, "kind": "pr", "title": "fix(client): distinguish click frames in browser PNG archives", "date": "2026-12-16", "state": "open", "targets": ["slidevjs/slidev#2999"]},
 {"repo": "slidevjs/slidev", "number": 2998, "kind": "pr", "title": "fix(cli): preserve public asset paths for themes and addons", "date": "2026-12-16", "state": "open"},
 {"repo": "slidevjs/slidev", "number": 2997, "kind": "pr", "title": "perf(client): skip redundant TOC lookups for slides without aliases", "date": "2026-12-16", "state": "open"},

@@ -256,6 +256,10 @@
           "author": "wufei-png",
           "merged_at": "2026-12-15T09:37:02Z",
           "base_ref": "main"
+        },
+        {
+          "kind": "portfolio-exhibit",
+          "url": "https://wufei-png.github.io/wufei-png/contributions/"
         }
       ]
     },

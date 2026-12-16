@@ -1,7 +1,7 @@
 """Offline integrity checks for the public contribution graph."""
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 
 from scripts.export_contributions import AUTHOR, OUTPUT
 
@@ -14,6 +14,9 @@ class AtlasTest(unittest.TestCase):
 
     def test_public_export_shape(self):
         as_of = date.fromisoformat(self.snapshot['asOf'])
+        synced = datetime.fromisoformat(self.snapshot['syncedAt'])
+        self.assertEqual(synced.tzinfo, timezone.utc)
+        self.assertEqual(synced.date(), as_of)
         self.assertTrue(self.items)
         for row in self.items:
             self.assertEqual(set(row) - {'targets'}, {'repo', 'number', 'kind', 'state', 'title', 'date'})

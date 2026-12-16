@@ -12,7 +12,7 @@ const params = new URLSearchParams(location.search)
 let view = Object.hasOwn(engines, params.get('view')) ? params.get('view') : 'map'
 let filter = 'all', repo = '', selected = '', story = false
 let dispose, version = 0
-const {items, asOf} = await fetch('data.json').then(r => {
+const {items, asOf, syncedAt} = await fetch('data.json', {cache:'no-cache'}).then(r => {
   if (!r.ok) throw Error('snapshot')
   return r.json()
 }).catch(() => {
@@ -29,7 +29,11 @@ for (const item of items) {
 for (const item of items) {
   for (const id of item.targets || []) byId.get(id).related.push(item.id)
 }
-$('#snapshot').textContent = 'GitHub 公开数据快照 · ' + asOf + ' UTC'
+const lastSync = syncedAt
+  ? new Date(syncedAt).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai',hour12:false,dateStyle:'short',timeStyle:'short'}) + ' 北京时间'
+  : asOf + ' UTC'
+$('#freshness').append(el('span', '上次同步 ' + lastSync), el('span', '每 6 小时'))
+$('#snapshot').textContent = 'GitHub 公开数据快照 · ' + lastSync + '。每 6 小时计划同步一次，刷新页面可查看最新快照。'
 $('#about').onclick = () => $('dialog').showModal()
 const groups = rows => {
   const grouped = new Map()

@@ -63,9 +63,16 @@ It does not judge semantic truth or query external link availability. Keep the
 README's entry links as inline Markdown links and each entry as one list item;
 status notes belong in that item. Do not hide entry links in code or comments.
 
-CI runs deterministic checks with repository read permission. It must not publish,
-select projects, promote maturity, rewrite content, or refresh data. External
-links remain part of manual review; there is no scheduled checker.
+The Validate profile workflow runs deterministic checks with repository read
+permission. It must not publish, select projects, promote maturity, rewrite
+content, or refresh data. External links remain part of manual review.
+
+The separate Publish portfolio workflow publishes the site from main on manual
+dispatch and every six hours at 00:17, 06:17, 12:17 and 18:17 UTC. Before
+packaging it refreshes the public Contribution Atlas snapshot and checks it.
+Only the Pages artifact receives the new data. The checked-in sample, README,
+curated merge highlights and evidence register stay unchanged. If collection
+or validation fails, Pages keeps the previous deployment.
 
 Run the deterministic checks from the repository root with Python 3.11 or newer:
 

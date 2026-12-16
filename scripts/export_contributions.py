@@ -1,6 +1,7 @@
 """Refresh the public, authored contribution snapshot with an authenticated gh CLI."""
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -9,7 +10,13 @@ OUTPUT = Path(__file__).resolve().parents[1] / 'site/contributions/data.json'
 
 
 def gh(*args):
-    return json.loads(subprocess.check_output(['gh', 'api', *args]))
+    for attempt in range(3):
+        try:
+            return json.loads(subprocess.check_output(['gh', 'api', *args], timeout=60))
+        except (subprocess.SubprocessError, json.JSONDecodeError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
 
 
 def collect(kind):
@@ -61,6 +68,8 @@ def snapshot():
 
 if __name__ == '__main__':
     records = snapshot()
-    date = datetime.now(timezone.utc).date().isoformat()
+    now = datetime.now(timezone.utc)
+    metadata = json.dumps({'asOf': now.date().isoformat(), 'syncedAt': now.isoformat(timespec='seconds')})
     lines = [json.dumps(row, ensure_ascii=False) for row in records]
-    OUTPUT.write_text('{"asOf":"' + date + '","items":[\n' + ',\n'.join(lines) + '\n]}\n')
+    OUTPUT.write_text(metadata[:-1] + ', "items":[\n' + ',\n'.join(lines) + '\n]}\n')
+    print(f'Exported {len(records)} public contributions at {now.isoformat()}')

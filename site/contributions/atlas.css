@@ -51,7 +51,8 @@ i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; backgrou
 footer { padding: 12px 24px 18px; gap: 14px }
 #engine { white-space: nowrap }
 aside { background: #0e1523; border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 22px 0; overflow: hidden }
-#summary { margin: 0 0 20px; text-align: left; color: var(--muted); font-size: 12px }
+#freshness { margin-bottom: 14px; flex-wrap: wrap; gap: 2px 8px }
+#summary { margin: 0 0 8px; text-align: left; color: var(--muted); font-size: 12px }
 strong { font-size: 28px; line-height: 1.35; display: block; color: white; font-variant-numeric: tabular-nums; letter-spacing: -.8px }
 #story { padding: 12px; text-align: left; color: #d8ccff; border: 1px solid #483e77; background: linear-gradient(110deg,#2c2450,#1b223b); font-size: 13px }
 #story:hover { border-color: var(--accent) }

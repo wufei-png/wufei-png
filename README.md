@@ -27,6 +27,8 @@
 
 ## Merged upstream contributions
 
+[Explore my PRs and issues in Contribution Atlas ↗](https://wufei-png.github.io/wufei-png/contributions/) · Network, 3D and sunburst views · Updated every six hours.
+
 **1–16 Dec 2026** · 128 PRs merged across 21 public upstream repositories. [Explore the selected changes on my portfolio ↗](https://wufei-png.github.io/wufei-png/#recent-merges)
 
 - **[oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)** — Recovered missing team task events, preserved concurrent config edits during launch repair, and cleaned up plugin subprocesses after POSIX hook timeouts.<br>
