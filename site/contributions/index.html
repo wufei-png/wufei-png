@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e19">
+  <link rel="icon" href="data:,">
+  <title>Contribution Atlas · Wu Fei</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script type="module" src="atlas.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-37 20 20)"/>
+        <ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(37 20 20)"/>
+        <circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="6" cy="10" r="2" fill="white"/>
+      </svg>
+      <div><h1>Contribution Atlas</h1><a href="https://github.com/wufei-png">@wufei-png</a> / 公开外部贡献</div>
+    </div>
+    <nav aria-label="切换图表">
+      <button data-view="map"><small>01</small> 关系图</button>
+      <button data-view="space"><small>02</small> 3D 星图</button>
+      <button data-view="sun"><small>03</small> 旭日图</button>
+    </nav>
+    <button id="about">数据与工具 ↗</button>
+  </header>
+  <main>
+    <section aria-label="贡献图谱">
+      <div class="filters">
+        <button data-type="all">全部 <b></b></button>
+        <button data-type="merged"><i class="merged"></i>已合并 <b></b></button>
+        <button data-type="open"><i class="open"></i>开放 PR <b></b></button>
+        <button data-type="closed"><i class="closed"></i>未合并关闭 <b></b></button>
+        <button data-type="issue"><i class="issue"></i>Issue <b></b></button>
+      </div>
+      <div id="scene">
+        <div id="stage"></div>
+        <div id="tip" hidden></div>
+        <div id="controls">
+          <button id="spin" hidden>暂停旋转</button>
+          <button id="reset">⟲ 全景</button>
+        </div>
+      </div>
+      <footer><span id="hint"></span><a id="engine" target="_blank" rel="noopener"></a></footer>
+    </section>
+    <aside>
+      <div id="summary"></div>
+      <button id="story">▶　讲解示例 · Slidev 导出修复 <span>→</span></button>
+      <input id="search" type="search" aria-label="搜索仓库、标题或编号" placeholder="搜索仓库、标题或 #编号">
+      <div id="panel"></div>
+      <div id="list"></div>
+    </aside>
+  </main>
+  <dialog>
+    <form method="dialog"><button>关闭 ×</button></form>
+    <h2>数据与工具</h2>
+    <p id="snapshot"></p>
+    <p>仅统计 @wufei-png 在其他账号或组织的公开仓库中发起的 PR 和 Issue。日期为创建日（UTC），状态以快照为准。不含评论、评审、私有仓库或个人名下的仓库。</p>
+    <p>关系图和星图从作者连到仓库，再连到每个 PR 或 Issue。橙线表示 GitHub 记录的关闭关联，开放的 PR 仍可能尚未解决问题。节点距离仅用于排版。旭日图内圈按条数分配角度，外圈每格一条。</p>
+    <p><a href="https://github.com/search?q=author%3Awufei-png+is%3Apublic+-user%3Awufei-png+is%3Apr&amp;type=pullrequests">查看 PR ↗</a>　<a href="https://github.com/search?q=author%3Awufei-png+is%3Apublic+-user%3Awufei-png+is%3Aissue&amp;type=issues">查看 Issue ↗</a>　<a href="data.json">公开快照 ↗</a></p>
+    <p>01　Cytoscape.js 3.35.1 · MIT<br>02　3d-force-graph 1.80.3 · MIT<br>03　Apache ECharts 6.1.0 · Apache-2.0</p>
+    <a href="../">← 个人主页</a>
+  </dialog>
+</body>
+</html>
