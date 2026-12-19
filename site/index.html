@@ -454,7 +454,7 @@
         <div class="chapter-copy">
           <p class="chapter-topic">Open source · Pull requests and issues</p>
           <h2 id="contributions-title">Contributions</h2>
-          <p class="chapter-description">Fixes for interrupted agent runs, skill installation, slide exports and model evaluation.</p>
+          <p class="chapter-description">Contributions to agent tools, from testing MCP connections in Goose to recovering missing task events in oh-my-codex.</p>
           <div class="chapter-links">
             <a class="all-prs" href="contributions/">Contribution Atlas · PRs &amp; issues <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#recent-merges">Explore recent merges <span aria-hidden="true">↓</span></a>
@@ -477,10 +477,10 @@
       <section class="recent-merges" id="recent-merges" tabindex="-1" aria-labelledby="recent-merges-title">
         <header class="merge-heading">
           <div>
-            <p class="field-label"><time datetime="2026-12-01">1</time>–<time datetime="2026-12-16">16 Dec 2026</time></p>
+            <p class="field-label"><time datetime="2026-12-01">1</time>–<time datetime="2026-12-19">19 Dec 2026</time></p>
             <h3 id="recent-merges-title">Recent merges</h3>
           </div>
-          <p><strong>128</strong> merged PRs across <strong>21</strong> public upstream repositories</p>
+          <p><a href="https://github.com/search?q=is%3Apublic+is%3Apr+is%3Amerged+author%3Awufei-png+-user%3Awufei-png+merged%3A2026-12-01T00%3A00%3A00%2B08%3A00..2026-12-19T23%3A59%3A59%2B08%3A00&amp;type=pullrequests"><strong>141</strong> merged PRs</a> across <strong>24</strong> public upstream repositories</p>
         </header>
 
         <div class="featured-merges">
@@ -499,11 +499,11 @@
           <article class="merge-feature merge-feature-skills" aria-labelledby="skills-merges-title">
             <p class="field-label"><a href="https://github.com/vercel-labs/skills">Vercel Skills</a></p>
             <h4 id="skills-merges-title">Find and install agent skills</h4>
-            <p>The API ranks search results and stops a canceled install before writing files. Global updates now refresh each agent’s copy of a skill.</p>
+            <p>The search API ranks matches. In the terminal, <code>skills find</code> accepts queries like <span lang="zh-Hans">中文</span> and café, then applies project settings when you install a result.</p>
             <ul class="featured-prs" role="list">
               <li><a href="https://github.com/vercel-labs/skills/pull/2916"><span>Expose ranked skill search</span><span class="pr-number">#2916</span></a></li>
-              <li><a href="https://github.com/vercel-labs/skills/pull/3070"><span>Cancel before writing files</span><span class="pr-number">#3070</span></a></li>
-              <li><a href="https://github.com/vercel-labs/skills/pull/3091"><span>Keep global copies in sync</span><span class="pr-number">#3091</span></a></li>
+              <li><a href="https://github.com/vercel-labs/skills/pull/3134"><span>Accept Unicode search terms</span><span class="pr-number">#3134</span></a></li>
+              <li><a href="https://github.com/vercel-labs/skills/pull/3108"><span>Honor project install settings</span><span class="pr-number">#3108</span></a></li>
             </ul>
             <a class="merge-archive" href="https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png" aria-label="All my merged PRs in Vercel Skills">All my merged PRs <span aria-hidden="true">↗</span></a>
           </article>
@@ -511,13 +511,25 @@
 
         <div class="merge-notes">
           <article>
+            <p class="field-label">Goose</p>
+            <h4>Test an MCP connection before saving</h4>
+            <p>Test unsaved stdio or HTTP settings in the desktop editor. Goose shows the protocol version on success and hides sensitive values in error messages.</p>
+            <div class="merge-note-links"><a href="https://github.com/aaif-goose/goose/pull/14000">Test connection #14000 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article>
+            <p class="field-label">Agent Client Protocol</p>
+            <h4>Track token use per turn</h4>
+            <p>The Java SDK exposes token counts in each prompt response when the agent reports them. It keeps those counts even if the turn is canceled.</p>
+            <div class="merge-note-links"><a href="https://github.com/agentclientprotocol/java-sdk/pull/21">Prompt usage #21 <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article>
             <p class="field-label">Slidev</p>
-            <h4>Export only the slides you select</h4>
-            <p>A partial export could include the whole deck or leak speaker notes from skipped slides. Exports now respect the selection, and PDF contents links jump to the right slides.</p>
+            <h4>Keep every selected click step</h4>
+            <p>PDF, PNG and PowerPoint exports follow the selected range. Each click step gets its own PNG filename so unpacking the archive keeps every frame.</p>
             <div class="merge-note-links">
               <a href="https://github.com/slidevjs/slidev/pull/2938">PDF range #2938 <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/slidevjs/slidev/pull/2960">PNG and PPTX #2960 <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/slidevjs/slidev/pull/2976">PDF links #2976 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/slidevjs/slidev/pull/3000">Click steps #3000 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article>
@@ -527,22 +539,6 @@
             <div class="merge-note-links">
               <a href="https://github.com/agent-of-empires/agent-of-empires/pull/6814">Prompt retries #6814 <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/agent-of-empires/agent-of-empires/pull/6813">Queue clearing #6813 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article>
-            <p class="field-label">FastMCP</p>
-            <h4>Report a lost connection</h4>
-            <p>When an HTTP connection drops, the subscriber now receives an error instead of seeing the event stream end normally.</p>
-            <div class="merge-note-links">
-              <a href="https://github.com/PrefectHQ/fastmcp/pull/7039">Push subscriptions #7039 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article>
-            <p class="field-label">PocketRL</p>
-            <h4>Make room for rollout and recovery</h4>
-            <p>The paper-7b recipe now reserves enough GPU memory for vLLM to generate rollouts and restore its key-value cache after a training update on a single RTX 4090.</p>
-            <div class="merge-note-links">
-              <a href="https://github.com/dualverse-ai/pocketrl/pull/11">Memory budget #11 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article>
@@ -616,17 +612,6 @@
       <ul class="contribution-list" role="list">
         <li class="contribution" data-contribution>
           <div>
-            <p class="field-label">oh-my-openagent · #4370</p>
-            <h4>MiniMax Coding Plan fallback</h4>
-            <p>Added both MiniMax Coding Plan providers to the installer and model fallback chains for OpenCode.</p>
-          </div>
-          <div class="contribution-evidence">
-            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>{ providers: ["minimax-coding-plan", "minimax-cn-coding-plan"], model: "MiniMax-M3" },</code></div>
-            <a class="text-link" href="https://github.com/code-yeongyu/oh-my-openagent/pull/4370" aria-label="View merged oh-my-openagent pull request 4370">View merged PR <span aria-hidden="true">↗</span></a>
-          </div>
-        </li>
-        <li class="contribution" data-contribution>
-          <div>
             <p class="field-label">YOLO-World · #216</p>
             <h4>Batch inference in deployment</h4>
             <p>Reworked non-maximum suppression so the deployment path can handle batches of images.</p>
@@ -637,17 +622,6 @@
               <a class="text-link" href="https://github.com/AILab-CVC/YOLO-World/pull/216" aria-label="View merged YOLO-World pull request 216">View merged PR <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="https://github.com/AILab-CVC/YOLO-World/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png" aria-label="All my merged PRs in YOLO-World">All my merges <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-        </li>
-        <li class="contribution" data-contribution>
-          <div>
-            <p class="field-label">gitlab-mcp · #345</p>
-            <h4>Configurable toolsets</h4>
-            <p>Added GitHub-style toolsets and filtering so operators can choose which GitLab tools to expose.</p>
-          </div>
-          <div class="contribution-evidence">
-            <div class="diff-line diff-added"><span class="diff-sign">+</span><code>const GITLAB_TOOLSETS_RAW = getConfig("toolsets", "GITLAB_TOOLSETS");</code></div>
-            <a class="text-link" href="https://github.com/zereight/gitlab-mcp/pull/345" aria-label="View merged gitlab-mcp pull request 345">View merged PR <span aria-hidden="true">↗</span></a>
           </div>
         </li>
         <li class="contribution" id="torcheeg-layout" tabindex="-1" data-contribution>
@@ -729,7 +703,7 @@
       </details>
       <details name="portfolio-faq">
         <summary>Where can I see his upstream contributions?</summary>
-        <p>Examples include prompt retries in Agent of Empires, global updates in Vercel Skills and PDF exports in Slidev. <a href="#recent-merges">Explore recent merges</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
+        <p>Examples include MCP connection tests in Goose, Unicode search in Vercel Skills and slide exports in Slidev. <a href="#recent-merges">Explore recent merges</a> · <a href="https://github.com/search?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Awufei-png+-user%3Awufei-png&amp;type=pullrequests">All merged external PRs</a></p>
       </details>
     </section>
   </dialog>

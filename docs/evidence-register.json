@@ -4,6 +4,12 @@
   "public_contacts": [
     "wufeii.sjtu@gmail.com"
   ],
+  "upstream_snapshot": {
+    "url": "https://github.com/search?q=is%3Apublic+is%3Apr+is%3Amerged+author%3Awufei-png+-user%3Awufei-png+merged%3A2026-12-01T00%3A00%3A00%2B08%3A00..2026-12-19T23%3A59%3A59%2B08%3A00&type=pullrequests",
+    "merged_prs": 141,
+    "repositories": 24,
+    "verified_on": "2026-12-20"
+  },
   "entries": [
     {
       "id": "skills",
@@ -143,6 +149,44 @@
       "limits": "The 2026-09-21 canary has receipts for some paths; commit-write recovery remains incomplete and pilot approval is no-go."
     },
     {
+      "id": "goose",
+      "category": "upstream",
+      "name": "Goose",
+      "url": "https://github.com/aaif-goose/goose",
+      "claim": "Added connection testing for stdio and Streamable HTTP MCP extensions in the desktop editor before saving settings.",
+      "visibility": "public",
+      "verified_on": "2026-12-20",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/aaif-goose/goose/pull/14000",
+          "title": "feat(desktop): test MCP extension connections before saving",
+          "author": "wufei-png",
+          "merged_at": "2026-12-17T08:22:07Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "acp-java-sdk",
+      "category": "upstream",
+      "name": "Agent Client Protocol Java SDK",
+      "url": "https://github.com/agentclientprotocol/java-sdk",
+      "claim": "Exposed optional per-turn token counts in prompt responses and preserved usage when normalizing cancellations.",
+      "visibility": "public",
+      "verified_on": "2026-12-20",
+      "evidence": [
+        {
+          "kind": "merged-pr",
+          "url": "https://github.com/agentclientprotocol/java-sdk/pull/21",
+          "title": "Expose per-turn usage in prompt responses",
+          "author": "wufei-png",
+          "merged_at": "2026-12-18T20:27:00Z",
+          "base_ref": "main"
+        }
+      ]
+    },
+    {
       "id": "oh-my-codex",
       "category": "upstream",
       "name": "oh-my-codex",
@@ -186,9 +230,9 @@
       "category": "upstream",
       "name": "Vercel Skills",
       "url": "https://github.com/vercel-labs/skills",
-      "claim": "Added ranked search to the API, stopped canceled installs before they write files, and preserved copy mode for global skill updates.",
+      "claim": "Exposed ranked search through the API, accepted printable Unicode in interactive search and applied project settings to installs from search results.",
       "visibility": "public",
-      "verified_on": "2026-12-16",
+      "verified_on": "2026-12-20",
       "evidence": [
         {
           "kind": "merged-pr",
@@ -200,18 +244,18 @@
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/3070",
-          "title": "fix(api): honor cancellation in the install start callback",
+          "url": "https://github.com/vercel-labs/skills/pull/3134",
+          "title": "fix(find): accept printable Unicode query input",
           "author": "wufei-png",
-          "merged_at": "2026-12-15T02:41:15Z",
+          "merged_at": "2026-12-17T05:02:35Z",
           "base_ref": "main"
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/vercel-labs/skills/pull/3091",
-          "title": "fix(api): preserve copy mode for global well-known skills",
+          "url": "https://github.com/vercel-labs/skills/pull/3108",
+          "title": "fix(find): pass resolved config to interactive installs",
           "author": "wufei-png",
-          "merged_at": "2026-12-15T02:41:08Z",
+          "merged_at": "2026-12-17T05:01:35Z",
           "base_ref": "main"
         },
         {
@@ -229,9 +273,9 @@
       "category": "upstream",
       "name": "Slidev",
       "url": "https://github.com/slidevjs/slidev",
-      "claim": "Fixed slide ranges in PDF, PNG and PowerPoint exports and restored links in the PDF table of contents.",
+      "claim": "Fixed slide selection in PDF, PNG and PowerPoint exports and gave multiple click frames distinct filenames in PNG archives.",
       "visibility": "public",
-      "verified_on": "2026-12-16",
+      "verified_on": "2026-12-20",
       "evidence": [
         {
           "kind": "merged-pr",
@@ -251,10 +295,10 @@
         },
         {
           "kind": "merged-pr",
-          "url": "https://github.com/slidevjs/slidev/pull/2976",
-          "title": "fix(client): link printed table of contents entries to slide anchors",
+          "url": "https://github.com/slidevjs/slidev/pull/3000",
+          "title": "fix(client): distinguish click frames in browser PNG archives",
           "author": "wufei-png",
-          "merged_at": "2026-12-15T09:37:02Z",
+          "merged_at": "2026-12-17T01:27:06Z",
           "base_ref": "main"
         },
         {
@@ -286,44 +330,6 @@
           "title": "fix(acp): scope queue clears to selected prompt ids",
           "author": "wufei-png",
           "merged_at": "2026-12-15T20:49:12Z",
-          "base_ref": "main"
-        }
-      ]
-    },
-    {
-      "id": "fastmcp",
-      "category": "upstream",
-      "name": "FastMCP",
-      "url": "https://github.com/PrefectHQ/fastmcp",
-      "claim": "Made HTTP disconnects visible to push subscribers.",
-      "visibility": "public",
-      "verified_on": "2026-12-16",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/PrefectHQ/fastmcp/pull/7039",
-          "title": "fix(events): surface HTTP disconnects in push subscriptions",
-          "author": "wufei-png",
-          "merged_at": "2026-12-14T13:35:49Z",
-          "base_ref": "main"
-        }
-      ]
-    },
-    {
-      "id": "pocketrl",
-      "category": "upstream",
-      "name": "PocketRL",
-      "url": "https://github.com/dualverse-ai/pocketrl",
-      "claim": "Adjusted the vLLM memory budget for the paper-7b recipe on a single RTX 4090.",
-      "visibility": "public",
-      "verified_on": "2026-12-16",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/dualverse-ai/pocketrl/pull/11",
-          "title": "fix: size the paper-7b vLLM budget for rollout and KV restoration",
-          "author": "wufei-png",
-          "merged_at": "2026-12-14T07:58:17Z",
           "base_ref": "main"
         }
       ]
@@ -459,44 +465,6 @@
         {
           "kind": "merged-pr-search",
           "url": "https://github.com/torcheeg/torcheeg/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png"
-        }
-      ]
-    },
-    {
-      "id": "oh-my-openagent",
-      "category": "upstream",
-      "name": "oh-my-openagent",
-      "url": "https://github.com/code-yeongyu/oh-my-openagent",
-      "claim": "Added MiniMax Coding Plan providers to the OpenCode installer and model fallback chains.",
-      "visibility": "public",
-      "verified_on": "2026-12-09",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/code-yeongyu/oh-my-openagent/pull/4370",
-          "title": "feat(cli,model-core): add MiniMax Coding Plan fallback support",
-          "author": "wufei-png",
-          "merged_at": "2026-06-04T05:26:24Z",
-          "base_ref": "dev"
-        }
-      ]
-    },
-    {
-      "id": "gitlab-mcp",
-      "category": "upstream",
-      "name": "gitlab-mcp",
-      "url": "https://github.com/zereight/gitlab-mcp",
-      "claim": "Added GitHub-style toolsets and configurable tool filtering.",
-      "visibility": "public",
-      "verified_on": "2026-12-09",
-      "evidence": [
-        {
-          "kind": "merged-pr",
-          "url": "https://github.com/zereight/gitlab-mcp/pull/345",
-          "title": "feat: add GitHub-style toolset and tool filtering (GITLAB_TOOLSETS, GITLAB_TOOLS)",
-          "author": "wufei-png",
-          "merged_at": "2026-02-18T14:27:39Z",
-          "base_ref": "main"
         }
       ]
     },

@@ -27,29 +27,31 @@
 
 ## Merged upstream contributions
 
-[Explore my PRs and issues in Contribution Atlas ↗](https://wufei-png.github.io/wufei-png/contributions/) · Network, 3D and sunburst views · Updated every six hours.
+**1–19 Dec 2026** · 141 PRs merged across 24 public upstream repositories.
 
-**1–16 Dec 2026** · 128 PRs merged across 21 public upstream repositories. [Explore the selected changes on my portfolio ↗](https://wufei-png.github.io/wufei-png/#recent-merges)
+[Selected changes on my portfolio ↗](https://wufei-png.github.io/wufei-png/#recent-merges) · [Contribution Atlas ↗](https://wufei-png.github.io/wufei-png/contributions/) · Public PRs and issues, refreshed every six hours.
 
-- **[oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)** — Recovered missing team task events, preserved concurrent config edits during launch repair, and cleaned up plugin subprocesses after POSIX hook timeouts.<br>
-  [Task recovery #4379](https://github.com/Yeachan-Heo/oh-my-codex/pull/4379) · [Config repair #4367](https://github.com/Yeachan-Heo/oh-my-codex/pull/4367) · [Hook cleanup #4382](https://github.com/Yeachan-Heo/oh-my-codex/pull/4382) · [All my oh-my-codex merges ↗](https://github.com/Yeachan-Heo/oh-my-codex/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
-- **[Vercel Skills](https://github.com/vercel-labs/skills)** — Added ranked search to the API, stopped canceled installs before they write files, and preserved copy mode for global skill updates.<br>
-  [Search #2916](https://github.com/vercel-labs/skills/pull/2916) · [Cancellation #3070](https://github.com/vercel-labs/skills/pull/3070) · [Global updates #3091](https://github.com/vercel-labs/skills/pull/3091) · [All my Vercel Skills merges ↗](https://github.com/vercel-labs/skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
-- **[Slidev](https://github.com/slidevjs/slidev)** — Fixed slide ranges in PDF, PNG and PowerPoint exports and restored links in the PDF table of contents. [PDF range #2938](https://github.com/slidevjs/slidev/pull/2938) · [PNG and PPTX #2960](https://github.com/slidevjs/slidev/pull/2960) · [PDF links #2976](https://github.com/slidevjs/slidev/pull/2976)
+- **[Goose](https://github.com/aaif-goose/goose)** — Added **Test connection** so desktop users can try MCP extension settings before saving them. [#14000](https://github.com/aaif-goose/goose/pull/14000)
+- **[Agent Client Protocol Java SDK](https://github.com/agentclientprotocol/java-sdk)** — Exposed per-turn token counts in prompt responses and preserved them when a turn is canceled. [#21](https://github.com/agentclientprotocol/java-sdk/pull/21)
+- **[Vercel Skills](https://github.com/vercel-labs/skills)** — Added ranked search to the API. Interactive `skills find` now accepts queries like `中文` and `café` and applies project settings on install. [Search API #2916](https://github.com/vercel-labs/skills/pull/2916) · [Unicode #3134](https://github.com/vercel-labs/skills/pull/3134) · [Install settings #3108](https://github.com/vercel-labs/skills/pull/3108)
+- **[oh-my-codex](https://github.com/Yeachan-Heo/oh-my-codex)** — Recovered missing task events, preserved concurrent config edits and cleaned up subprocesses after hook timeouts on POSIX. [Recovery #4379](https://github.com/Yeachan-Heo/oh-my-codex/pull/4379) · [Config #4367](https://github.com/Yeachan-Heo/oh-my-codex/pull/4367) · [Hooks #4382](https://github.com/Yeachan-Heo/oh-my-codex/pull/4382)
+- **[Slidev](https://github.com/slidevjs/slidev)** — Fixed slide selection in PDF, PNG and PowerPoint exports. Distinct PNG filenames keep click steps from overwriting each other on extraction. [PDF #2938](https://github.com/slidevjs/slidev/pull/2938) · [PNG and PPTX #2960](https://github.com/slidevjs/slidev/pull/2960) · [Click steps #3000](https://github.com/slidevjs/slidev/pull/3000)
+- **[NVIDIA NeMo labs-molt](https://github.com/NVIDIA-NeMo/labs-molt)** — Kept repeated padding rows from skewing evaluation loss during distributed fine-tuning. [#315](https://github.com/NVIDIA-NeMo/labs-molt/pull/315)
+
+<details>
+<summary>More December merges and earlier work in computer vision and EEG</summary>
+
 - **[Agent of Empires](https://github.com/agent-of-empires/agent-of-empires)** — Prevented duplicate agent turns on retry and kept new prompts safe when clearing the queue. [Prompt retries #6814](https://github.com/agent-of-empires/agent-of-empires/pull/6814) · [Queue clearing #6813](https://github.com/agent-of-empires/agent-of-empires/pull/6813)
-- **[FastMCP](https://github.com/PrefectHQ/fastmcp)** — Made HTTP disconnects visible to push subscribers. [Push subscriptions #7039](https://github.com/PrefectHQ/fastmcp/pull/7039)
-- **[PocketRL](https://github.com/dualverse-ai/pocketrl)** — Adjusted the vLLM memory budget for the paper-7b recipe on a single RTX 4090. [Memory budget #11](https://github.com/dualverse-ai/pocketrl/pull/11)
 - **[Docker Agent](https://github.com/docker/docker-agent)** — Kept superseded partial replies out of the prompt when a streamed session resumes. [#5101](https://github.com/docker/docker-agent/pull/5101)
-- **[NVIDIA NeMo labs-molt](https://github.com/NVIDIA-NeMo/labs-molt)** — Prevented sampler-added copies from skewing distributed fine-tuning evaluation loss. [#315](https://github.com/NVIDIA-NeMo/labs-molt/pull/315)
 - **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)** — Fixed Hugging Face batch generation when an early finish exposed mismatched padding IDs. [#6855](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6855)
-- **[Claude AI Music Skills](https://github.com/bitwize-music-studio/claude-ai-music-skills)** — Brought setup, startup, and album resume workflows to Codex, including read-only session inspection when MCP is offline. [#645](https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/645) · [All my Music Skills merges ↗](https://github.com/bitwize-music-studio/claude-ai-music-skills/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
+- **[Claude AI Music Skills](https://github.com/bitwize-music-studio/claude-ai-music-skills)** — Brought setup, startup, and album resume workflows to Codex, including read-only session inspection when MCP is offline. [#645](https://github.com/bitwize-music-studio/claude-ai-music-skills/pull/645)
 
 ### Earlier contributions
 
-- **[YOLO-World](https://github.com/AILab-CVC/YOLO-World)** — Enabled batched non-maximum suppression for deployment inference. [#216](https://github.com/AILab-CVC/YOLO-World/pull/216) · [All my YOLO-World merges ↗](https://github.com/AILab-CVC/YOLO-World/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
-- **[TorchEEG](https://github.com/torcheeg/torcheeg)** — Added configurable EEG plot layouts and FACED dataset support. [Layouts #107](https://github.com/torcheeg/torcheeg/pull/107) · [FACED dataset #108](https://github.com/torcheeg/torcheeg/pull/108) · [All my TorchEEG merges ↗](https://github.com/torcheeg/torcheeg/pulls?q=is%3Apr+is%3Amerged+author%3Awufei-png)
-- **[oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent)** — Wired MiniMax Coding Plan providers into OpenCode’s installer and model fallback chains. [#4370](https://github.com/code-yeongyu/oh-my-openagent/pull/4370)
-- **[gitlab-mcp](https://github.com/zereight/gitlab-mcp)** — Added GitHub-style toolsets and configurable tool filtering. [#345](https://github.com/zereight/gitlab-mcp/pull/345)
+- **[YOLO-World](https://github.com/AILab-CVC/YOLO-World)** — Enabled batched non-maximum suppression for deployment inference. [#216](https://github.com/AILab-CVC/YOLO-World/pull/216)
+- **[TorchEEG](https://github.com/torcheeg/torcheeg)** — Added configurable EEG plot layouts and FACED dataset support. [Layouts #107](https://github.com/torcheeg/torcheeg/pull/107) · [FACED dataset #108](https://github.com/torcheeg/torcheeg/pull/108)
+
+</details>
 
 ## Research background
 
