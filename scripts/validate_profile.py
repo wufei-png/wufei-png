@@ -209,45 +209,56 @@ def validate(root):
     errors = registry_errors(registry)
     if errors:
         return errors
-    readme_path = root / "README.md"
+    profile = root / "README.md"
+    base = "https://wufei-png.github.io/wufei-png/"
+    expected = [base, base + "writing/", base + "work/", "mailto:" + registry["public_contacts"][0]]
+    try:
+        intro = visible_source(profile.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError) as exc:
+        return [f"README.md: cannot read document ({type(exc).__name__})"]
+    if links(intro) != expected:
+        errors.append("README.md: expected website, writing, projects and approved email only")
+    if set(EMAIL.findall(intro)) - set(registry["public_contacts"]):
+        errors.append("README.md: unapproved contact")
+    readme_path = root / "docs/profile-2026-12-19.md"
     try:
         readme = visible_source(readme_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError) as exc:
-        return [f"README.md: cannot read document ({type(exc).__name__})"]
-    for path in [readme_path, *sorted((root / "docs").rglob("*.md"))]:
+        return [f"docs/profile-2026-12-19.md: cannot read document ({type(exc).__name__})"]
+    for path in [profile, *sorted((root / "docs").rglob("*.md"))]:
         try:
             errors.extend(local_link_errors(root, path, visible_source(path.read_text(encoding="utf-8"))))
         except (OSError, UnicodeError, ValueError) as exc:
             errors.append(f"{path.relative_to(root)}: cannot check links ({type(exc).__name__})")
     if any(name in readme.lower() for name in RETIRED):
-        errors.append("README.md: retired asset or summary service reference")
+        errors.append("docs/profile-2026-12-19.md: retired asset or summary service reference")
     allowed = {entry["url"] for entry in registry["entries"]}
     allowed.update(source["url"] for entry in registry["entries"] for source in entry["evidence"])
     for target in links(readme):
         try:
             parsed = urlsplit(target)
         except ValueError:
-            errors.append("README.md: malformed URL")
+            errors.append("docs/profile-2026-12-19.md: malformed URL")
             continue
         if parsed.scheme == "mailto":
             if unquote(parsed.path) not in registry["public_contacts"] or parsed.query:
-                errors.append("README.md: contact is not in public_contacts or includes undeclared recipients")
+                errors.append("docs/profile-2026-12-19.md: contact is not in public_contacts or includes undeclared recipients")
         elif (parsed.scheme or parsed.netloc) and target not in allowed:
-            errors.append("README.md: external link has no public evidence entry")
+            errors.append("docs/profile-2026-12-19.md: external link has no public evidence entry")
     if set(EMAIL.findall(readme)) - set(registry["public_contacts"]):
-        errors.append("README.md: displayed contact is not in public_contacts")
+        errors.append("docs/profile-2026-12-19.md: displayed contact is not in public_contacts")
     blocks = [(category, block, links(block)) for category, block in entry_blocks(readme)]
     entry_urls = {entry["url"] for entry in registry["entries"]}
     for category, block, targets in blocks:
         if not targets or targets[0] not in entry_urls:
-            errors.append(f"README.md: displayed {category} entry has no register URL")
+            errors.append(f"docs/profile-2026-12-19.md: displayed {category} entry has no register URL")
     for entry in registry["entries"]:
         matches = [
             (category, block, targets)
             for category, block, targets in blocks
             if targets and targets[0] == entry["url"]
         ]
-        label = f"README.md: {entry['id']}"
+        label = f"docs/profile-2026-12-19.md: {entry['id']}"
         if len(matches) != 1:
             errors.append(f"{label}: expected exactly one displayed entry, found {len(matches)}")
             continue
