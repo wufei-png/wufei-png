@@ -3,6 +3,11 @@ import Page from '../components/Page.astro';
 import Projects from '../components/Projects.astro';
 import { base } from '../library';
 import snapshot from '../../site/contributions/data.json';
+const searches = [
+  ['Merged PRs', 'https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+is%3Apublic+author%3Awufei-png+-user%3Awufei-png'],
+  ['Issues', 'https://github.com/search?type=issues&q=is%3Aissue+is%3Apublic+involves%3Awufei-png'],
+  ['Reviews', 'https://github.com/search?type=pullrequests&q=is%3Apr+is%3Apublic+reviewed-by%3Awufei-png+-author%3Awufei-png+repo%3Ahuggingface%2Flerobot+repo%3Aslidevjs%2Fslidev'],
+];
 const seen = new Set();
 const recent = snapshot.items.filter(item => {
   if (item.state !== 'merged' || seen.has(item.repo)) return false;
@@ -16,7 +21,11 @@ const recent = snapshot.items.filter(item => {
   <h2>Projects</h2>
   <Projects />
   <h2>Upstream contributions</h2>
-  <p>Recently opened pull requests that have since merged, one per repository. Updated {snapshot.asOf}.</p>
+  <nav class="searches" aria-label="Search GitHub contributions">
+    {searches.map(([label, url]) => <a href={url}>{label} <span aria-hidden="true">↗</span></a>)}
+  </nav>
+  <p class="scope">Merged PRs in other projects, issues I’ve participated in, and my reviews in LeRobot and Slidev.</p>
+  <h3>Recent merges <span class="meta">{snapshot.asOf}</span></h3>
   {recent.map(({repo, number, title}) => <a class="row" href={'https://github.com/' + repo + '/pull/' + number}>
     <span><strong>{repo} · #{number}</strong><small>{title}</small></span><span class="arrow">↗</span>
   </a>)}
@@ -24,3 +33,11 @@ const recent = snapshot.items.filter(item => {
   <h2>Interactive portfolio</h2>
   <p><a href={base + 'portfolio.html#projects'}>Try the demos</a> or open <a href={base + 'portfolio.html'}>the full portfolio</a> for project Q&amp;A and annotated contributions.</p>
 </Page>
+<style>
+  .searches { justify-content: flex-start; flex-wrap: wrap; gap: 4px 20px; font-size: .95rem }
+  .searches span { color: var(--dim) }
+  .searches a:hover, .searches a:hover span { color: var(--accent) }
+  .scope { color: var(--dim); font-size: .9rem; margin: 0 }
+  h3 { display: flex; align-items: center; justify-content: space-between; font-size: 1rem; margin: 28px 0 0 }
+  @media (max-width: 380px) { .searches { gap: 4px 12px; font-size: .86rem } }
+</style>
