@@ -22,6 +22,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build and check the static site
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          python3 scripts/check_site.py
       - name: Run offline contract tests
         run: python3 -m unittest discover -s tests -v
       - name: Test portfolio Q&A Worker and three-body orbit

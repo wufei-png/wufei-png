@@ -1,14 +1,31 @@
 # Portfolio governance
 
-The profile helps open-source users choose a tool or collaboration entry point.
-Inspectable engineering evidence also serves technical readers evaluating the work.
-The approved scope and delivery record are in the [refresh plan](plans/profile-refresh-2026-09-30.md).
+The GitHub profile links to the website, writing, projects and email.
+The website shows three projects and three recent essays on the home page.
+The [December snapshot](profile-2026-12-19.md) preserves the earlier catalog
+and its evidence alongside the [original plan](plans/profile-refresh-2026-09-30.md).
+
+## Publishing
+
+Use Node 24. Run `npm ci --ignore-scripts`, `npm run build`, then
+`python3 scripts/check_site.py`. Run `npm run preview` and open the
+`/wufei-png/` path. Astro builds `src/pages` and copies `site/` into
+`dist/`, including the interactive portfolio and Contribution Atlas.
+Keep private notes, unpublished images and source material outside both trees.
+
+Add a reviewed Markdown essay under `src/posts/<slug>.md`. Use the front
+matter of an existing essay for its Chinese title, English title, English
+summary, date and order within that date. Only the five-part series uses
+`part`. Keep referenced images in `src/posts/images/<slug>/`. The archive,
+homepage, RSS feed and article routes are built from this collection.
+Dates for the first six essays use the first recorded source commit.
+The two December notes use their Xiaohongshu publication date.
 
 ## Selection and status
 
 - Selected work should solve a clear user problem, have a public entry point and
   supporting implementation or contract evidence, and add a distinct capability.
-  Four entries are the current content budget, not a permanent promotion rule.
+  The first three projects in `src/library.ts` appear on the homepage.
 - More work may include early foundations, experiments, benchmarks, or systems
   with incomplete operational gates. State the relevant boundary beside the entry.
 - Reassess or remove an entry when it is superseded, archived, no longer matches
@@ -27,10 +44,10 @@ readers to an application's supported runtime and known gaps.
 
 ## Evidence and disclosure
 
-[evidence-register.json](evidence-register.json) is the current source register.
+[evidence-register.json](evidence-register.json) documents the December snapshot.
 It contains only public project, contribution, and research claims, with source
 URLs, status notes, and dates of manual source inspection. Historical decisions in
-the refresh plan are snapshots; update the register when current claims change.
+the refresh plan describe that version of the profile.
 
 - Documentation and test/eval contracts demonstrate what can be inspected or
   checked. Their existence does not establish that the checks passed.
@@ -60,14 +77,14 @@ entry's `limits`. CI success alone does not refresh evidence dates.
 The offline validator checks the supported README link syntax, entry membership,
 nearby status notes, contact allowlist, local paths/anchors and retired references.
 It does not judge semantic truth or query external link availability. Keep the
-README's entry links as inline Markdown links and each entry as one list item;
+archived profile's entry links as inline Markdown links and each entry as one list item;
 status notes belong in that item. Do not hide entry links in code or comments.
 
 The Validate profile workflow runs deterministic checks with repository read
 permission. It must not publish, select projects, promote maturity, rewrite
 content, or refresh data. External links remain part of manual review.
 
-The separate Publish portfolio workflow publishes the site from main on manual
+The separate Publish portfolio workflow publishes the site on pushes to main, manual
 dispatch and every six hours at 00:17, 06:17, 12:17 and 18:17 UTC. Before
 packaging it refreshes the public Contribution Atlas snapshot and checks it.
 Only the Pages artifact receives the new data. The checked-in sample, README,
