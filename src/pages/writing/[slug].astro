@@ -1,0 +1,32 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Page from '../../components/Page.astro';
+import { base, month, writing } from '../../library';
+
+export async function getStaticPaths() {
+  const posts = await writing();
+  const series = posts.filter(post => post.data.part).sort((a,b) => a.data.part! - b.data.part!);
+  return posts.map(post => ({ params: { slug: post.id }, props: { post, series } }));
+}
+const { post, series } = Astro.props;
+const { Content } = await render(post);
+const illustrations = import.meta.glob<{default: ImageMetadata}>('../../posts/images/*/*.png');
+const cover = Object.entries(illustrations).find(([path]) => path.includes('/' + post.id + '/'));
+const preview = cover && await getImage({src: (await cover[1]()).default, width: 1200, format: 'jpg'});
+const { title, english, summary, date, part } = post.data;
+---
+<Page title={title} description={summary} image={preview?.src} article>
+  <div class="meta" lang="en"><a href={base + 'writing/'}>← Writing</a>　{month(date)} {part && ' · Part ' + part + ' of 5'}</div>
+  <h1>{title}</h1>
+  <aside lang="en"><strong>{english}</strong><p>{summary}</p></aside>
+  {post.id === 'feishu-shadow-agent' && <p class="note">版本说明：本文记录的是 2026 年 12 月初的用法。Codex 直连模式现已归档，部署前请查看<a href="https://github.com/wufei-png/feishu-shadow-agent">当前项目说明</a>。</p>}
+  <article><Content /></article>
+  {part && <section>
+    <h2>系列文章 · AI 与软件工程</h2>
+    {series.map(({id, data}) => <a class="row" aria-current={id === post.id ? 'page' : undefined} href={base + 'writing/' + id + '/'}>
+      <span class="meta">0{data.part}</span><span>{data.title}</span>
+    </a>)}
+  </section>}
+  <p><a href={base + 'writing/'}>← 全部文章</a></p>
+</Page>

@@ -1,0 +1,26 @@
+---
+import Page from '../components/Page.astro';
+import Projects from '../components/Projects.astro';
+import { base } from '../library';
+import snapshot from '../../site/contributions/data.json';
+const seen = new Set();
+const recent = snapshot.items.filter(item => {
+  if (item.state !== 'merged' || seen.has(item.repo)) return false;
+  seen.add(item.repo);
+  return true;
+}).slice(0, 4);
+---
+<Page title="Work" description="Open-source software, developer tools and computer vision projects by Wu Fei.">
+  <h1>Work</h1>
+  <p>I build tools for tasks I keep coming back to, from sorting out a messy Git workspace to measuring how a detector behaves under load.</p>
+  <h2>Projects</h2>
+  <Projects />
+  <h2>Upstream contributions</h2>
+  <p>Recently opened pull requests that have since merged, one per repository. Updated {snapshot.asOf}.</p>
+  {recent.map(({repo, number, title}) => <a class="row" href={'https://github.com/' + repo + '/pull/' + number}>
+    <span><strong>{repo} · #{number}</strong><small>{title}</small></span><span class="arrow">↗</span>
+  </a>)}
+  <p><a href={base + 'contributions/'}>Explore the Contribution Atlas →</a></p>
+  <h2>Interactive portfolio</h2>
+  <p><a href={base + 'portfolio.html#projects'}>Try the demos</a> or open <a href={base + 'portfolio.html'}>the full portfolio</a> for project Q&amp;A and annotated contributions.</p>
+</Page>

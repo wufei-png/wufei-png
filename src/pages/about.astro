@@ -1,0 +1,17 @@
+---
+import Page from '../components/Page.astro';
+import { base } from '../library';
+---
+<Page title="About" description="Wu Fei’s background in backend engineering, computer vision and EEG research.">
+  <h1>About</h1>
+  <p>I’m Wu Fei <span lang="zh-CN">（吴非）</span>, a backend engineer at SenseTime. Since 2023, I’ve worked on services that analyze images and video.</p>
+  <p>These days I build visual agents. A person describes what to look for in Chinese, and the agent turns that request into a sequence of steps to detect, filter and check what’s in a scene.</p>
+  <h2>Research</h2>
+  <p>My research has taken me from the way a hand holds an object to the patterns in an EEG recording. Both involve finding useful signals in very noisy observations.</p>
+  <a class="row" href="https://arxiv.org/abs/2203.15709"><span><strong>OakInk</strong><small>Understanding hand–object interaction · CVPR 2022</small></span><span class="arrow">↗</span></a>
+  <a class="row" href={base + 'portfolio.html#eeg-demo'}><span><strong>Emotion recognition from EEG</strong><small>Explore a signal and its frequency bands</small></span><span class="arrow">→</span></a>
+  <p><a href={base + 'portfolio.html#publications'}>All five publications →</a></p>
+  <h2>Elsewhere</h2>
+  <p>I also make illustrated stories and short films. A few of them live in the <a href={base + 'playground/'}>Playground</a>.</p>
+  <p>You can reach me at <a href="mailto:wufeii.sjtu@gmail.com">wufeii.sjtu@gmail.com</a>.</p>
+</Page>

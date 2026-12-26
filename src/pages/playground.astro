@@ -1,0 +1,44 @@
+---
+import Page from '../components/Page.astro';
+import { base } from '../library';
+const assets = base + 'assets/';
+---
+<Page title="Playground" description="Small worlds in vinyl and stone, a pixel-art music video and a three-body experiment." image={assets + 'spring.webp'}>
+  <h1>Playground</h1>
+  <p>Some experiments start with a question. Can a railway follow the groove of a record? How much of a winter night fits inside a stone?</p>
+  <h2>Small worlds <small>AI illustration</small></h2>
+  <div class="pair">
+    <figure>
+      <a href={assets + 'spring.webp'}><img src={assets + 'spring.webp'} width="1086" height="1448" alt="A tiny train follows the curve of a vinyl record through flowering trees." /></a>
+      <figcaption lang="zh-CN">把四季藏进黑胶唱片里</figcaption>
+    </figure>
+    <figure>
+      <a href={assets + 'amethyst.webp'}><img src={assets + 'amethyst.webp'} width="1086" height="1448" alt="A warmly lit railway platform inside an amethyst geode." /></a>
+      <figcaption lang="zh-CN">把车站藏进一块石头里</figcaption>
+    </figure>
+  </div>
+  <h2>Xiang Yu <small>Music video</small></h2>
+  <a href="https://www.bilibili.com/video/BV1mUWa6AEdd/">
+    <img src={assets + 'project-ai-mv.webp'} alt="Watch Xiang Yu, a pixel-art music video, on Bilibili" width="1180" height="665" loading="lazy" />
+  </a>
+  <p>A red ribbon connects Xiang Yu and Yu Ji on the last night of a war. <a href="https://www.bilibili.com/video/BV1mUWa6AEdd/">Watch on Bilibili ↗</a></p>
+  <h2>Three bodies <small>Interactive</small></h2>
+  <p>Three points pull on each other. Start a new orbit to see how a small change in their positions rewrites the drawing.</p>
+  <figure data-three-body>
+    <canvas data-orbit-canvas aria-label="Trails of three bodies moving under mutual gravity" hidden></canvas>
+    <button type="button" data-orbit-toggle hidden>Pause</button>
+    <button type="button" data-orbit-new hidden>New orbit ↗</button>
+    <noscript>Enable JavaScript to run the simulation.</noscript>
+  </figure>
+  <script is:inline src={base + 'three-body-orbit.js'} defer></script>
+  <script is:inline src={base + 'three-body.js'} defer></script>
+</Page>
+<style>
+  .pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+  figure { margin: 0 }
+  figcaption { margin-top: 7px; font-size: .87rem; color: var(--dim) }
+  canvas { width: 100%; height: clamp(230px, 55vw, 340px); background: #f5f3ef; border-radius: 6px }
+  button { font: inherit; font-size: .9rem; color: var(--copy); border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; background: none; margin: 10px 8px 0 0; cursor: pointer }
+  button:hover { border-color: var(--dim) }
+  @media (max-width: 480px) { .pair { grid-template-columns: 1fr; gap: 24px } }
+</style>

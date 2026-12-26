@@ -1,0 +1,18 @@
+---
+import { base, writing, month } from '../library';
+const { latest = false } = Astro.props;
+const posts = await writing();
+const groups = latest ? [posts.slice(0, 3)] : [
+  posts.filter(post => !post.data.part),
+  posts.filter(post => post.data.part).sort((a,b) => a.data.part! - b.data.part!)
+];
+---
+{groups.map((group, index) => <Fragment>
+  {index === 1 && <h2 id="series">AI and the shape of software <small>Five essays</small></h2>}
+  {group.map(({ id, data }) => (
+    <a class="row post" href={base + 'writing/' + id + '/'}>
+      <span><strong lang="zh-CN">{data.title}</strong>{!latest && <small>{data.english}</small>}</span>
+      <span class="meta">{!latest && data.part ? 'Part 0' + data.part : month(data.date)}</span>
+    </a>
+  ))}
+</Fragment>)}

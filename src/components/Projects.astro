@@ -1,0 +1,10 @@
+---
+import { projects } from '../library';
+const { count = projects.length } = Astro.props;
+---
+{projects.slice(0, count).map(([name, description, slug]) => (
+  <a class="row project" href={'https://github.com/wufei-png/' + slug}>
+    <span><strong>{name}</strong><small>{description}</small></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+))}

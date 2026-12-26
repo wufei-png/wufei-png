@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>path{stroke:#222}@media(prefers-color-scheme:dark){path{stroke:#eee}}</style>
+  <path d="M5 24C5 8 20 18 24 24S43 40 43 24 28 18 24 24 5 40 5 24Z" transform="rotate(-35 24 24)" fill="none" stroke-width="3"/>
+  <circle cx="24" cy="24" r="4" fill="#e25c37"/>
+</svg>

@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/geist';
+import '../style.css';
+import { base } from '../library';
+const { title, description, article = false, image } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const links = ['Work', 'Writing', 'Playground', 'About'];
+---
+<!doctype html>
+<html lang={article ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + ' · Wu Fei' : 'Wu Fei · 吴非'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={base + 'orbit.svg'} />
+    <link rel="alternate" type="application/rss+xml" title="Wu Fei · Writing" href={base + 'rss.xml'} />
+    <meta property="og:title" content={title || 'Wu Fei · 吴非'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={url} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header lang="en">
+      <a class="brand" href={base} aria-label="Wu Fei · Home">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M5 24C5 8 20 18 24 24S43 40 43 24 28 18 24 24 5 40 5 24Z" transform="rotate(-35 24 24)" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <g transform="rotate(-35 24 24)">
+            <circle cx="5" cy="24" r="3" fill="currentColor"/>
+            <circle cx="24" cy="24" r="3.5" fill="var(--accent)"/>
+            <circle cx="43" cy="24" r="3" fill="currentColor"/>
+          </g>
+        </svg>
+      </a>
+      <nav>{links.map(label => {
+        const path = base + label.toLowerCase() + '/';
+        return <a href={path} aria-current={url.pathname.startsWith(path) ? 'page' : undefined}>{label}</a>;
+      })}</nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer lang="en">
+      <span>© Wu Fei</span>
+      <nav>
+        <a href="https://github.com/wufei-png">GitHub</a>
+        <a href="mailto:wufeii.sjtu@gmail.com">Email</a>
+        <a href={base + 'rss.xml'}>RSS</a>
+      </nav>
+    </footer>
+  </body>
+</html>

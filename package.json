@@ -1,0 +1,19 @@
+{
+  "name": "wu-fei-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@fontsource-variable/geist": "6.0.0",
+    "astro": "7.5.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "^8.0.0"
+    }
+  }
+}
