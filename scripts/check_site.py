@@ -46,7 +46,7 @@ def check():
                 errors.append(f"{file}: missing {target}")
             elif link.fragment and path in pages and unquote(link.fragment) not in pages[path].ids:
                 errors.append(f"{file}: broken fragment {target}")
-    posts = {file.stem for file in (ROOT / "src/posts").glob("*.md")}
+    posts = {file.stem for file in (ROOT / "src/generated-posts").glob("*.md")}
     expected = {BASE + "writing/" + slug + "/" for slug in posts}
     feed = ElementTree.parse(DIST / "rss.xml")
     urls = [item.findtext("link") for item in feed.findall("channel/item")]

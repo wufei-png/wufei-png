@@ -13,11 +13,20 @@ Use Node 24. Run `npm ci --ignore-scripts`, `npm run build`, then
 `dist/`, including the interactive portfolio and Contribution Atlas.
 Keep private notes, unpublished images and source material outside both trees.
 
-Add a reviewed Markdown essay under `src/posts/<slug>.md`. Use the front
-matter of an existing essay for its Chinese title, English title, English
-summary, date and order within that date. Only the five-part series uses
-`part`. Keep referenced images in `src/posts/images/<slug>/`. The archive,
-homepage, RSS feed and article routes are built from this collection.
+The public [articles repository](https://github.com/wufei-png/articles)
+is the editorial source. Register finished articles in its `publish.json` and
+follow its `AGENTS.md`. The build reads one revision of main and regenerates
+`src/generated-posts/` from the manifest and referenced images. Do not edit
+or commit this temporary collection. To preview local changes from a sibling
+checkout, run `ARTICLES_DIR=../articles npm run build`. The published site
+records the exact source commit in `articles-revision.txt`.
+
+Every half hour a scheduled check compares the public source branch with the
+deployed revision. A change triggers the full build. The regular six-hour
+refresh also picks up articles. GitHub can delay scheduled runs. Dispatch
+Publish portfolio manually for an immediate refresh. No cross-repository
+write token is required.
+
 Dates for the first six essays use the first recorded source commit.
 The two December notes use their Xiaohongshu publication date.
 

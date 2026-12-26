@@ -2,7 +2,7 @@
   "name": "wu-fei-portfolio",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "python3 scripts/sync_articles.py && astro build && cp src/generated-posts/revision.txt dist/articles-revision.txt",
     "preview": "astro preview"
   },
   "dependencies": {

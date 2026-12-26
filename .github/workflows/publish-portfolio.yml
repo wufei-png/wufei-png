@@ -7,6 +7,7 @@ on:
   schedule:
     # 02:17, 08:17, 14:17 and 20:17 in Shanghai.
     - cron: '17 */6 * * *'
+    - cron: '7,37 * * * *'
 
 permissions: {}
 
@@ -15,8 +16,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
+  changes:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      publish: ${{ steps.poll.outputs.publish }}
+    steps:
+      - id: poll
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [[ "$SCHEDULE" == '7,37 * * * *' ]]; then
+            head=$(git ls-remote --exit-code https://github.com/wufei-png/articles.git refs/heads/main | cut -f1)
+            live=$(curl -fsSL --max-time 15 "https://wufei-png.github.io/wufei-png/articles-revision.txt?run=$GITHUB_RUN_ID" || true)
+            if [[ -n "$head" && "$head" == "$live" ]]; then
+              echo 'No new article revision.'
+              exit 0
+            fi
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: changes
+    if: needs.changes.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

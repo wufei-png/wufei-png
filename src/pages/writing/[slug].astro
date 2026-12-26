@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 const { post, series } = Astro.props;
 const { Content } = await render(post);
-const illustrations = import.meta.glob<{default: ImageMetadata}>('../../posts/images/*/*.png');
+const illustrations = import.meta.glob<{default: ImageMetadata}>('../../generated-posts/images/*/*.{png,jpg,jpeg,webp}');
 const cover = Object.entries(illustrations).find(([path]) => path.includes('/' + post.id + '/'));
 const preview = cover && await getImage({src: (await cover[1]()).default, width: 1200, format: 'jpg'});
 const { title, english, summary, date, part } = post.data;
