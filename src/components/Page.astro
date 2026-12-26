@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/geist';
 import '../style.css';
+import Signature from './Signature.astro';
 import { base } from '../library';
 const { title, description, article = false, image } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -26,14 +27,7 @@ const links = ['Work', 'Writing', 'Playground', 'About'];
     <a class="skip" href="#main">Skip to content</a>
     <header lang="en">
       <a class="brand" href={base} aria-label="Wu Fei · Home">
-        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M5 24C5 8 20 18 24 24S43 40 43 24 28 18 24 24 5 40 5 24Z" transform="rotate(-35 24 24)" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <g transform="rotate(-35 24 24)">
-            <circle cx="5" cy="24" r="3" fill="currentColor"/>
-            <circle cx="24" cy="24" r="3.5" fill="var(--accent)"/>
-            <circle cx="43" cy="24" r="3" fill="currentColor"/>
-          </g>
-        </svg>
+        <Signature />
       </a>
       <nav>{links.map(label => {
         const path = base + label.toLowerCase() + '/';

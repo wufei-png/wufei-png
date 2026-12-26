@@ -8,7 +8,9 @@
   "dependencies": {
     "@astrojs/rss": "4.0.20",
     "@fontsource-variable/geist": "6.0.0",
-    "astro": "7.5.3"
+    "astro": "7.5.3",
+    "perfect-freehand": "1.2.3",
+    "svg-path-properties": "2.2.1"
   },
   "overrides": {
     "svgo": {
