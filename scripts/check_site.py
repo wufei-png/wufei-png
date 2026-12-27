@@ -48,6 +48,16 @@ def check():
                 errors.append(f"{file}: broken fragment {target}")
     posts = {file.stem for file in (ROOT / "src/generated-posts").glob("*.md")}
     expected = {BASE + "writing/" + slug + "/" for slug in posts}
+    for slug in posts:
+        card = DIST / 'cards' / (slug + '.png')
+        page = pages.get(DIST / 'writing' / slug / 'index.html')
+        if not page or BASE + 'cards/' + slug + '.png' not in page.targets or not card.is_file():
+            errors.append(f"Missing share card for {slug}")
+        elif card.read_bytes()[16:24] != (1200).to_bytes(4, 'big') + (630).to_bytes(4, 'big'):
+            errors.append(f"Expected a 1200 by 630 PNG for {slug}")
+    for path in ['404.html', 'assets/geist.woff2', 'articles-revision.txt']:
+        if not (DIST / path).is_file():
+            errors.append(f"Missing {path}")
     feed = ElementTree.parse(DIST / "rss.xml")
     urls = [item.findtext("link") for item in feed.findall("channel/item")]
     archive = pages[DIST / "writing/index.html"]

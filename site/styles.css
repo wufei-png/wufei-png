@@ -1,3 +1,4 @@
+@font-face { font-family: Geist; font-weight: 100 900; font-display: swap; src: url(./assets/geist.woff2) format("woff2") }
 @font-face {
   font-family: "Bebas Neue";
   src: url("./assets/bebas-neue.woff2") format("woff2");
@@ -86,6 +87,7 @@ figure {
 }
 
 .page-header nav {
+  font-family: Geist, system-ui, sans-serif;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
