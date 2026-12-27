@@ -6,11 +6,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.error import HTTPError
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = '3e5ca7b94cc28209b63beb4f0dea714be489ff70'
+REVISION = 'bb103f1d54fa6a35f0d57f59443e0e3de7b568a4'
 SOURCE = 'https://github.com/wufei-png/contribtour.git'
 DEST = ROOT / 'src/generated-tour'
 AUTHOR = 'wufei-png'
@@ -53,15 +52,9 @@ def prepare(source):
     (DEST / 'data.json').unlink(missing_ok=True)
     snapshot = DEST / 'tour.json'
     if '--published' in sys.argv:
-        # On the first cutover the previous deployment only has the preview.
-        for path in ('contributions', 'contributions-preview'):
-            try:
-                with urlopen(f'https://wufei-png.github.io/wufei-png/{path}/tour.json', timeout=60) as response:
-                    snapshot.write_bytes(response.read())
-                break
-            except HTTPError as error:
-                if error.code != 404 or path == 'contributions-preview':
-                    raise
+        url = 'https://wufei-png.github.io/wufei-png/contributions/tour.json'
+        with urlopen(url, timeout=60) as response:
+            snapshot.write_bytes(response.read())
     elif os.getenv('TOUR_SNAPSHOT'):
         shutil.copyfile(os.environ['TOUR_SNAPSHOT'], snapshot)
     else:
