@@ -14,9 +14,10 @@ const posts = await writing();
         <p>On one NVIDIA T4, batching four images increased throughput by 15%. A single call took over three times as long at the 95th percentile.</p>
         <figure>
           <figcaption>YOLO-World · TensorRT FP16 enabled · COCO128</figcaption>
+          <div class="bar labels"><span>Batch</span><span></span><span>img/s</span><span>P95 ms</span></div>
           {[[1,90.60,12],[2,96.97,22.05],[4,104.57,39.95],[8,101.23,80.84]].map(([batch,rate,p95]) =>
-            <div class="bar"><span>B={batch}</span><i style={'width:'+rate/110*100+'%'} /><span>{rate.toFixed(2)} img/s</span><span>{p95.toFixed(2)} ms</span></div>)}
-          <figcaption>Batch size / throughput / P95 per call, excluding queue time</figcaption>
+            <div class="bar"><span>{batch}</span><i style={'width:'+rate/110*100+'%'} /><span>{rate.toFixed(2)}</span><span>{p95.toFixed(2)}</span></div>)}
+          <figcaption>P95 per call excludes queue time.</figcaption>
         </figure>
         <a href={repo+'/blob/main/BATCH_INFERENCE.md'}>Read the experiment ↗</a>
       </Fragment>}
@@ -42,10 +43,12 @@ const posts = await writing();
   .story a:hover { color: var(--accent) }
   figure { margin: 16px 0 }
   figcaption { font-size: .82rem; color: var(--dim); padding: 5px 0 }
-  .bar { display: grid; grid-template-columns: 3em minmax(0,1fr) 11ch 9ch; align-items: center; gap: 6px; font: 12px/2 ui-monospace, monospace }
+  .bar { display: grid; grid-template-columns: 6ch minmax(0,1fr) 8ch 8ch; align-items: center; gap: 6px; font: 12px/2 ui-monospace, monospace }
   .bar span { white-space: nowrap }
+  .bar span:nth-last-child(-n+2) { text-align: right }
+  .labels { color: var(--dim) }
   .bar i { background: var(--dim); height: 4px }
-  .bar:nth-of-type(3) i { background: var(--accent) }
+  .bar:nth-of-type(4) i { background: var(--accent) }
 </style>
 <script>
   function reveal() {
