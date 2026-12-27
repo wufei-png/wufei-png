@@ -1,0 +1,103 @@
+---
+import { base } from '../library';
+const sets = [
+  { title: '把四季藏进黑胶唱片里', frames: [
+    ['Spring', 'spring', 'A train follows the groove through flowering trees.'],
+    ['Summer', '02-summer', 'Sailboats on a bay cut into vinyl.'],
+    ['Autumn', '03-autumn', 'A bridge spans a river under maples.'],
+    ['Winter', '04-winter', 'A red sled rests by an icy river.'],
+  ]},
+  { title: '把车站藏进一块石头里', frames: [
+    ['Amethyst', 'amethyst', 'A softly lit platform inside an amethyst.'],
+    ['Harbor', '02-blue-harbor', 'A tiny pier among blue crystals.'],
+    ['Amber', '03-amber-forest', 'A forest railway station surrounded by golden crystals.'],
+    ['Snow', '04-snow-station', 'A red carriage and snowy pines inside a white geode.'],
+  ]},
+];
+---
+<div class="pair">
+  {sets.map(({title,frames}) => <figure class="collection">
+    <a class="zoom" href={base+'assets/'+frames[0][1]+'.webp'} aria-label={'Enlarge '+title}>
+      <img src={base+'assets/'+frames[0][1]+'.webp'} alt={frames[0][2]} width="1086" height="1448" />
+    </a>
+    <figcaption lang="zh-CN">{title}</figcaption>
+    <div class="choices">{frames.map(([name,file,alt],i) =>
+      <a href={base+'assets/'+file+'.webp'} data-alt={alt} aria-current={i===0?'true':'false'}>{name}</a>)}</div>
+  </figure>)}
+</div>
+<dialog class="viewer" aria-label="Illustration viewer">
+  <img alt="" />
+  <div><button aria-label="Previous illustration">←</button><span aria-live="polite"></span>
+    <button aria-label="Next illustration">→</button><button autofocus aria-label="Close">×</button>
+  </div>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const large = viewer.querySelector('img')!;
+  const [prev, next, close] = viewer.querySelectorAll('button');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let step: (by: number) => void;
+  document.querySelectorAll<HTMLElement>('.collection').forEach(group => {
+    const zoom = group.querySelector<HTMLAnchorElement>('.zoom')!;
+    const image = zoom.querySelector('img')!;
+    const links = [...group.querySelectorAll<HTMLAnchorElement>('.choices a')];
+    let index = 0;
+    function show(i: number) {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      links.forEach(a => a.setAttribute('aria-current', String(a === link)));
+      image.src = zoom.href = link.href;
+      image.alt = link.dataset.alt!;
+      if (viewer.open) {
+        large.src = image.src;
+        large.alt = image.alt;
+        viewer.querySelector('span')!.textContent = link.textContent + '  ·  ' + (index+1) + ' / ' + links.length;
+      }
+      if (motion.matches) (viewer.open ? large : image).animate([{opacity:.45},{opacity:1}], {duration:210});
+    }
+    links.forEach((link,i) => link.onclick = e => { e.preventDefault(); show(i); });
+    zoom.onclick = e => {
+      e.preventDefault();
+      const start = image.getBoundingClientRect();
+      step = by => show(index+by);
+      large.src = image.src;
+      viewer.showModal();
+      show(index);
+      const end = large.getBoundingClientRect();
+      if (motion.matches) large.animate([
+        {transform:'translate('+(start.x-end.x)+'px,'+(start.y-end.y)+'px) scale('+start.width/end.width+')'},
+        {transform:'none'}
+      ], {duration:310, easing:'cubic-bezier(.2,.75,.2,1)'});
+    };
+  });
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  close.onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  viewer.onkeydown = e => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  };
+  let x = 0, y = 0;
+  large.ontouchstart = e => { x = e.touches[0].clientX; y = e.touches[0].clientY; };
+  large.ontouchend = e => {
+    const dx = e.changedTouches[0].clientX - x;
+    if (Math.abs(dx) > Math.max(45, Math.abs(e.changedTouches[0].clientY - y))) step(dx<0?1:-1);
+  };
+</script>
+<style>
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+  figure { margin:0 }
+  .zoom { cursor:zoom-in; display:block }
+  figcaption { margin-top:12px; font-size:15px }
+  .choices, .viewer div { display:flex; align-items:center; justify-content:space-between }
+  .choices a { padding:8px 0; font-size:13px; color:var(--dim) }
+  .choices a[aria-current=true], .choices a:hover { color:var(--accent) }
+  .viewer { width:min(92vw,60dvh); border:0; padding:0; background:none; color:white; overflow:visible }
+  .viewer::backdrop { background:#10100ff2 }
+  html:has(.viewer[open]) { overflow:hidden }
+  .viewer img { width:100%; aspect-ratio:3/4; transform-origin:top left; touch-action:pan-y pinch-zoom }
+  .viewer button { background:none; border:none; color:inherit; font-size:22px; width:44px; height:50px; cursor:pointer }
+  .viewer span { flex:1; text-align:center; font-size:14px }
+  @media(max-width:580px) { .pair { grid-template-columns:1fr } }
+</style>

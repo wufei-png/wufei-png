@@ -9,6 +9,14 @@
   const newOrbit = mark.querySelector("[data-orbit-new]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const palette = [[152, 55, 40], [47, 103, 93], [38, 53, 70]];
+  const share = mark.querySelector('[data-share]');
+  const save = mark.querySelector('[data-export]');
+  const caption = document.querySelector('[data-orbit-caption]');
+  const date = new Date().toISOString().slice(0,10);
+  const daily = Number(date.replaceAll('-', ''));
+  const param = new URLSearchParams(location.search).get('seed');
+  const initial = param && /^\d{1,10}$/.test(param) && Number(param) <= 4294967295 ? Number(param) : daily;
+  let seed;
   let system;
   let history;
   let nextSample;
@@ -130,7 +138,9 @@
     }
   }
 
-  function reset(seed) {
+  function reset(nextSeed) {
+    seed = nextSeed;
+    if (caption) caption.textContent = seed === daily ? date : '№ ' + seed;
     system = physics.create(seed);
     history = [[], [], []];
     nextSample = 0;
@@ -161,7 +171,7 @@
       if (!Number.isFinite(drift) || drift > 0.025 ||
           Math.max(...system.bodies.map(body => Math.hypot(body.x, body.y))) > 4.25) {
         // A body can escape, or a close encounter can exceed the integrator's accuracy.
-        reset(randomSeed());
+        reset(seed);
         return;
       }
     }
@@ -189,7 +199,38 @@
   mark.dataset.ready = "";
   toggle.hidden = false;
   newOrbit.hidden = false;
-  reset(randomSeed());
+  if (share && save) {
+    share.hidden = save.hidden = false;
+    share.onclick = async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('seed', String(seed));
+      url.hash = 'orbit';
+      try {
+        await navigator.clipboard.writeText(url.href);
+        share.textContent = 'Copied';
+        setTimeout(() => share.textContent = 'Copy link', 1200);
+      } catch { window.prompt('Copy this orbit', url.href); }
+    };
+    save.onclick = () => {
+      const scale = 390 / viewExtent;
+      const point = p => [500+p.x*scale,500-p.y*scale].map(n => n.toFixed(2));
+      const paths = history.map((trail,i) => {
+        const ink = 'rgb(' + palette[i].join(',') + ')';
+        const [x,y] = point(system.bodies[i]);
+        const strokes = trail.slice(1).map((p,j) =>
+          '<path d="M'+point(trail[j])+'L'+point(p)+'" opacity="'+(.1+.6*j/trail.length).toFixed(2)+'"/>');
+        return '<g stroke="'+ink+'" stroke-width="3" stroke-linecap="round">'+strokes.join('')+
+          '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+ink+'"/></g>';
+      });
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><title>Wu Fei · Orbit '+seed+'</title><rect width="1000" height="1000" fill="#f5f3ef"/>'+paths.join('')+'</svg>';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'}));
+      a.download = 'orbit-'+seed+'.svg';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    };
+  }
+  reset(share ? initial : randomSeed());
   resize();
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
   window.addEventListener("resize", resize);
