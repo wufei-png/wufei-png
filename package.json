@@ -2,6 +2,8 @@
   "name": "wu-fei-portfolio",
   "private": true,
   "scripts": {
+    "prebuild": "python3 scripts/prepare_tour.py --published",
+    "postbuild": "python3 scripts/install_tour.py",
     "build": "python3 scripts/sync_articles.py && astro build && cp src/generated-posts/revision.txt dist/articles-revision.txt && cp node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2 dist/assets/geist.woff2",
     "preview": "astro preview"
   },

@@ -3,7 +3,7 @@ from pathlib import Path
 from shutil import copytree, copy2
 
 root = Path(__file__).resolve().parents[1]
-dest = root / 'dist/contributions-preview'
+dest = root / 'dist/contributions'
 assert (dest / 'index.html').is_file()
 for path in (root / 'src/generated-tour').iterdir():
     if path.name in ('vendor', 'assets'):

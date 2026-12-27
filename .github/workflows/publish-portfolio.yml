@@ -64,7 +64,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/prepare_tour.py
-          cp src/generated-tour/data.json site/contributions/data.json
           python3 -m unittest discover -s tests -p 'test_contributions.py' -v
       - name: Build and check the static site
         run: |
@@ -74,7 +73,6 @@ jobs:
           fi
           npm ci --ignore-scripts
           npm run build
-          python3 scripts/install_tour.py
           python3 scripts/check_site.py
       - name: Package static site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

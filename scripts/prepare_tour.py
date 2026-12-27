@@ -4,10 +4,13 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
+from urllib.error import HTTPError
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = '04f1c789570e2c89fc29883a768919b83a9ebb48'
+REVISION = '3e5ca7b94cc28209b63beb4f0dea714be489ff70'
 SOURCE = 'https://github.com/wufei-png/contribtour.git'
 DEST = ROOT / 'src/generated-tour'
 AUTHOR = 'wufei-png'
@@ -35,7 +38,9 @@ def atlas(data):
 
 def prepare(source):
     def run(*cmd, **env):
-        subprocess.run(cmd, cwd=source, check=True, env={**{k:v for k,v in os.environ.items() if k != 'GH_TOKEN'}, **env})
+        environment = os.environ.copy()
+        environment.pop('GH_TOKEN', None)
+        subprocess.run(cmd, cwd=source, check=True, env={**environment, **env})
 
     if not os.getenv('TOUR_SOURCE'):
         run('git', 'init', '-q')
@@ -47,7 +52,17 @@ def prepare(source):
     # A developer checkout can contain the demo or a previous account.
     (DEST / 'data.json').unlink(missing_ok=True)
     snapshot = DEST / 'tour.json'
-    if os.getenv('TOUR_SNAPSHOT'):
+    if '--published' in sys.argv:
+        # On the first cutover the previous deployment only has the preview.
+        for path in ('contributions', 'contributions-preview'):
+            try:
+                with urlopen(f'https://wufei-png.github.io/wufei-png/{path}/tour.json', timeout=60) as response:
+                    snapshot.write_bytes(response.read())
+                break
+            except HTTPError as error:
+                if error.code != 404 or path == 'contributions-preview':
+                    raise
+    elif os.getenv('TOUR_SNAPSHOT'):
         shutil.copyfile(os.environ['TOUR_SNAPSHOT'], snapshot)
     else:
         run('node', 'apps/cli/collect.ts', ATLAS_USER=AUTHOR, ATLAS_OUTPUT=str(snapshot),
@@ -62,6 +77,15 @@ def prepare(source):
         shutil.copyfile(source / name, DEST / (name + '.txt'))
 
 
+def prepared():
+    files = ('revision.txt', 'tour.json', 'data.json', 'index.html')
+    return (all((DEST / name).is_file() for name in files)
+            and (DEST / 'revision.txt').read_text().strip() == REVISION
+            and (DEST / 'tour.json').stat().st_mtime >= (ROOT / 'src/tour-profile.json').stat().st_mtime)
+
+
 if __name__ == '__main__':
+    if '--published' in sys.argv and prepared():
+        sys.exit(0)
     with tempfile.TemporaryDirectory() as tmp:
         prepare(Path(os.environ.get('TOUR_SOURCE', tmp)).resolve())

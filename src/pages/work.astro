@@ -3,7 +3,7 @@ import Page from '../components/Page.astro';
 import Projects from '../components/Projects.astro';
 import { base } from '../library';
 import { recentMerges, readableTitle } from '../merges.mjs';
-import snapshot from '../../site/contributions/data.json';
+import snapshot from '../generated-tour/data.json';
 const searches = [
   ['Merged PRs', 'https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+is%3Apublic+author%3Awufei-png+-user%3Awufei-png'],
   ['Issues', 'https://github.com/search?type=issues&q=is%3Aissue+is%3Apublic+involves%3Awufei-png'],
@@ -31,7 +31,7 @@ const recent = recentMerges(snapshot.items);
   {recent.map(({repo, number, title, merged_at}) => <a class="row" href={'https://github.com/' + repo + '/pull/' + number}>
     <span><strong>{repo} · #{number}</strong><small>{readableTitle(title)}</small></span><time class="meta" datetime={merged_at}>{merged_at.slice(0,10)}</time>
   </a>)}
-  <p><a href={base + 'contributions/'}>Explore the Contribution Atlas →</a></p>
+  <p><a href={base + 'contributions/'}>Explore all contributions →</a></p>
   <h2>Archive</h2>
   <p><a href={base + 'portfolio.html'}>Earlier interactive portfolio →</a></p>
 </Page>

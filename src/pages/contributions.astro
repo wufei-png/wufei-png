@@ -1,11 +1,8 @@
 ---
 import Signature from '../components/Signature.astro';
 import { base } from '../library';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-export function getStaticPaths() {
-  return existsSync('src/generated-tour/index.html') ? [{params:{tour:'contributions-preview'}}] : [];
-}
 const html = readFileSync('src/generated-tour/index.html','utf8');
 const script = html.match(/src="(\.\/assets\/index-[\w-]+\.js)"/)?.[1];
 const css = html.match(/href="(\.\/assets\/index-[\w-]+\.css)"/)?.[1];
@@ -17,7 +14,9 @@ if (!script || !css) throw new Error('Missing ContribTour entry');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="robots" content="noindex" />
+    <meta name="description" content="Wu Fei’s upstream contributions, engineering notes, pull requests and reviews." />
+    <link rel="canonical" href={new URL(base+'contributions/', Astro.site)} />
+    <link rel="preload" href="./tour.json" as="fetch" crossorigin="anonymous" />
     <title>Open source · Wu Fei</title>
     <link rel="icon" href={base + 'orbit.svg'} />
     <link rel="stylesheet" href={css} is:inline />
@@ -31,7 +30,7 @@ if (!script || !css) throw new Error('Missing ContribTour entry');
           <a href={base + label.toLowerCase() + '/'}>{label}</a>)}
       </nav>
     </div>
-    <div id="root" data-snapshot="tour.json">Loading contributions…</div>
+    <div id="root" data-snapshot="tour.json"><p role="status">Loading contributions…</p></div>
     <noscript><a href={base+'work/'}>Recent merges and GitHub links</a></noscript>
   </body>
 </html>
@@ -41,14 +40,17 @@ if (!script || !css) throw new Error('Missing ContribTour entry');
   .profile-nav {max-width:1060px;margin:auto;padding:28px clamp(18px,5vw,56px) 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:14px var(--sans)}
   .profile-nav nav {display:flex;gap:clamp(9px,2vw,24px)}
   .profile-nav a {color:var(--soft);text-decoration:none;padding:8px 0}
-  .profile-nav a:first-child:not(nav a) {color:var(--ink);--accent:#bf4927}
+  .profile-nav > a {color:var(--ink);--accent:#bf4927}
   .profile-nav a:hover {color:var(--ink)}
   body:has(main.theater) .profile-nav {display:none}
   #root main:not(.theater) > header {min-height:48px;display:flex;flex-wrap:nowrap}
   #root header .site-nav {margin:0 auto 0 0;width:auto;order:0}
   #root .site-end {justify-content:center}
-  #root:empty {text-align:center}
+  #root > p {margin:10vh auto;text-align:center;color:var(--soft)}
   @media(max-width:650px){
+    #root .totals span+span:before {display:none}
+    #root .totals {column-gap:12px}
+    #root .records > details > summary {padding:0;min-height:42px}
     .profile-nav {font-size:12px;padding-block:14px 4px}
     .profile-nav svg {width:clamp(50px,18vw,92px)}
     #root header .site-nav {gap:10px}

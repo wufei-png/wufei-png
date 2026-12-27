@@ -3,7 +3,13 @@ import json
 import unittest
 from datetime import date, datetime, timezone
 
-from scripts.export_contributions import AUTHOR, OUTPUT
+from pathlib import Path
+from scripts.prepare_tour import AUTHOR, DEST, atlas
+
+OUTPUT = DEST / 'data.json'
+if not OUTPUT.exists():
+    OUTPUT = Path(__file__).parent / 'fixtures/atlas.json'
+
 
 
 class AtlasTest(unittest.TestCase):
@@ -43,3 +49,20 @@ class AtlasTest(unittest.TestCase):
         fix = nodes['slidevjs/slidev#2960']
         self.assertIn('slidevjs/slidev#2958', fix['targets'])
         self.assertEqual(fix['state'], 'merged')
+
+
+class AdapterTest(unittest.TestCase):
+    def test_reviews_and_external_targets_stay_out_of_the_legacy_api(self):
+        stamp = '2026-01-01T00:00:00Z'
+        issue = dict(kind='issue', repo='a/b', number=1, title='Example', date=stamp[:10],
+                     createdAt=stamp, state='OPEN', transitions=[], issues=[])
+        pr = dict(issue, kind='pr', number=2, state='MERGED',
+                  transitions=[dict(at=stamp, state='MERGED')],
+                  issues=[dict(name='a/b#1'), dict(name='a/b#3')])
+        data = dict(user=AUTHOR, demo=False, at=stamp, items=[issue, pr, dict(pr, kind='review')])
+        result = atlas(data)['items']
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[1]['targets'], ['a/b#1'])
+        self.assertEqual(result[1]['merged_at'], stamp)
+        with self.assertRaises(ValueError):
+            atlas(dict(data, demo=True))
