@@ -1,6 +1,10 @@
 # Portfolio governance
 
-The GitHub profile links to the website, writing, projects and email.
+The GitHub profile features one film in the introduction and keeps four
+navigation links for the website, writing, projects and email. Link the film
+title to its Playground heading from both the profile and About. When changing
+the featured film, update the expected link in `scripts/validate_profile.py`
+and its test along with the poster, archived player and Q&A sources.
 The website shows three projects and three recent essays on the home page.
 The [December snapshot](profile-2026-12-19.md) preserves the earlier catalog
 and its evidence alongside the [original plan](plans/profile-refresh-2026-09-30.md).
