@@ -25,6 +25,7 @@
   const endpoint = getEndpoint();
   if (typeof dialog.showModal !== "function") return;
   trigger.hidden = false;
+  if (location.hash === '#portfolio-ask') queueMicrotask(() => trigger.click());
   trigger.addEventListener("click", async () => {
     session?.abort();
     const controller = new AbortController();

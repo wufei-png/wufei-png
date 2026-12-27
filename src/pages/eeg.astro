@@ -1,0 +1,48 @@
+---
+import Page from '../components/Page.astro';
+import {base} from '../library';
+---
+<Page title="Explore an EEG signal" description="Select a time window to compare the spectrum of a synthetic EEG signal.">
+  <a class="meta" href={base+'about/'}>← About</a>
+  <h1>Explore an EEG signal</h1>
+  <p>This eight-second synthetic signal is sampled at 128 Hz. Try the first two seconds, then the last two.</p>
+        <div class="eeg-console" data-eeg-console hidden>
+          <p id="eeg-help">Drag across the waveform or adjust the start and end. The spectrum shows which frequencies are strongest in your selection.</p>
+          <div class="eeg-plots">
+            <figure class="eeg-plot">
+              <figcaption><strong>Waveform</strong><span>Time (s)</span></figcaption>
+              <canvas data-eeg-wave width="560" height="180" role="img" aria-label="Eight seconds of a synthetic EEG waveform. A shaded area indicates the selected time window."></canvas>
+            </figure>
+            <figure class="eeg-plot">
+              <figcaption><strong>Frequency spectrum</strong><span>Amplitude (a.u.)</span></figcaption>
+              <canvas data-eeg-spectrum width="560" height="180" role="img" aria-label="A spectrum of the selected window from 0 to 40 hertz."></canvas>
+            </figure>
+          </div>
+          <div class="eeg-controls">
+            <label>
+              <span>Start <span data-eeg-value="start">0.50 s</span></span>
+              <input data-eeg-start type="range" min="0" max="7.5" step="0.125" value="0.5" aria-label="Selection start" aria-describedby="eeg-help">
+            </label>
+            <label>
+              <span>End <span data-eeg-value="end">2.50 s</span></span>
+              <input data-eeg-end type="range" min="0.5" max="8" step="0.125" value="2.5" aria-label="Selection end" aria-describedby="eeg-help">
+            </label>
+            <p class="eeg-peak"><span>Peak frequency</span><strong data-eeg-peak>10 Hz</strong></p>
+          </div>
+          <span class="visually-hidden" role="status" data-eeg-status></span>
+        </div>
+        <p data-eeg-fallback>This example uses a synthetic waveform. A frequency spectrum shows which oscillations are strongest in a chosen time window.</p>
+  <script is:inline src={base+'eeg.js'} defer></script>
+</Page>
+<style>
+  h1 { margin-top: 24px }
+  figure { margin: 22px 0 }
+  figcaption, .eeg-controls { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+  figcaption, .eeg-controls { font-size: .9rem }
+  canvas { width: 100%; height: 180px; background: #f5f3ef; border-radius: 5px; touch-action: pan-y }
+  canvas[data-eeg-wave] { touch-action: none; cursor: crosshair }
+  label { display: grid; flex: 1 }
+  input { margin: 10px 0; width: 100%; accent-color: var(--accent) }
+  .eeg-peak { display: grid; margin: 0 }
+  .visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+</style>

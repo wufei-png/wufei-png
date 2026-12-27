@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
-import { base, month, writing, seriesName } from '../../library';
+import { base, month, writing, seriesName, projects, related } from '../../library';
 
 export async function getStaticPaths() {
   const posts = await writing();
@@ -14,6 +14,7 @@ export async function getStaticPaths() {
   });
 }
 const { post, series, name } = Astro.props;
+const project = projects.find(row => row[2] === related.get(post.id));
 const index = series.findIndex(item => item.id === post.id);
 const { Content, headings } = await render(post);
 const sections = headings.filter(heading => heading.depth === 2);
@@ -35,6 +36,7 @@ const { title, english, summary, date, part } = post.data;
     <a id="resume" hidden></a>
   </Fragment>}
   <article><Content /></article>
+  {project && <p>相关项目　<a href={base+'work/#'+project[2]}>{project[0]} →</a></p>}
   {part && <section class="series">
     <h2>{name} <small>{index+1} / {series.length}</small></h2>
     <nav aria-label="系列进度">{series.map(({id,data}, i) =>

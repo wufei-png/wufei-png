@@ -25,3 +25,9 @@ export function month(date: Date) {
 export function seriesName(post: Awaited<ReturnType<typeof writing>>[number]) {
   return post.data.part ? post.data.series || 'AI 与软件工程' : '';
 }
+
+export const related = new Map([
+  ['grilling', 'skills'],
+  ['worktree-triage', 'skills'],
+  ['feishu-shadow-agent', 'feishu-shadow-agent'],
+]);

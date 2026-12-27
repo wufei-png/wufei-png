@@ -1,10 +1,56 @@
 ---
-import { projects } from '../library';
+import { base, projects, related, writing } from '../library';
 const { count = projects.length } = Astro.props;
+const posts = await writing();
 ---
-{projects.slice(0, count).map(([name, description, slug]) => (
-  <a class="row project" href={'https://github.com/wufei-png/' + slug}>
-    <span><strong>{name}</strong><small>{description}</small></span>
-    <span class="arrow" aria-hidden="true">↗</span>
+{projects.slice(0, count).map(([name, description, slug]) => {
+  const repo = 'https://github.com/wufei-png/' + slug;
+  const essays = posts.filter(post => related.get(post.id) === slug);
+  const expandable = count === projects.length && (essays.length || ['OVD-Bench','DialogLingo'].includes(slug));
+  return expandable ? <details class="project" id={slug} name="projects">
+    <summary class="row"><span><strong>{name}</strong><small>{description}</small></span></summary>
+    <div class="story">
+      {slug === 'OVD-Bench' && <Fragment>
+        <p>On one NVIDIA T4, batching four images increased throughput by 15%. A single call took over three times as long at the 95th percentile.</p>
+        <figure>
+          <figcaption>YOLO-World · TensorRT FP16 enabled · COCO128</figcaption>
+          {[[1,90.60,12],[2,96.97,22.05],[4,104.57,39.95],[8,101.23,80.84]].map(([batch,rate,p95]) =>
+            <div class="bar"><span>B={batch}</span><i style={'width:'+rate/110*100+'%'} /><span>{rate.toFixed(2)} img/s</span><span>{p95.toFixed(2)} ms</span></div>)}
+          <figcaption>Batch size / throughput / P95 per call, excluding queue time</figcaption>
+        </figure>
+        <a href={repo+'/blob/main/BATCH_INFERENCE.md'}>Read the experiment ↗</a>
+      </Fragment>}
+      {slug === 'DialogLingo' && <Fragment>
+        <p>“First, <em>rule out</em> a stale dependency cache.”</p>
+        <details><summary>Reveal the study card</summary><p><strong>rule out</strong> · <span lang="zh-CN">排除某种可能性</span></p><p>What else would you rule out before rerunning the build?</p></details>
+      </Fragment>}
+      {essays.map(post => <a lang="zh-CN" href={base+'writing/'+post.id+'/'}>{post.data.title} →</a>)}
+      <a href={repo}>GitHub ↗</a>
+    </div>
+  </details> : <a class="row project" href={repo}>
+    <span><strong>{name}</strong><small>{description}</small></span><span class="arrow" aria-hidden="true">↗</span>
   </a>
-))}
+})}
+<style>
+  .project + .project { border-top: 1px solid var(--line) }
+  .project > summary { color: var(--ink); font-size: 1rem; padding: 12px 0; list-style: none }
+  .project > summary::-webkit-details-marker { display: none }
+  .project > summary::after { content: '+'; color: var(--dim) }
+  .project[open] > summary::after { content: '−' }
+  .story { font-size: .94rem; padding-bottom: 16px }
+  .story a { display: block; width: fit-content; padding: 5px 0 }
+  .story a:hover { color: var(--accent) }
+  figure { margin: 16px 0 }
+  figcaption { font-size: .82rem; color: var(--dim); padding: 5px 0 }
+  .bar { display: grid; grid-template-columns: 3em 1fr 7em 6em; align-items: center; gap: 6px; font: 12px/2 ui-monospace, monospace }
+  .bar i { background: var(--dim); height: 4px }
+  .bar:nth-of-type(3) i { background: var(--accent) }
+</style>
+<script>
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  reveal();
+  window.addEventListener('hashchange', reveal);
+</script>

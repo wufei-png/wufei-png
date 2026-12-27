@@ -12,6 +12,12 @@ const links = ['Work', 'Writing', 'Playground', 'About'];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      if (document.referrer.startsWith(location.origin + '/wufei-png/') ||
+          performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+        document.documentElement.classList.add('returning');
+      }
+    </script>
     <title>{title ? title + ' · Wu Fei' : 'Wu Fei · 吴非'}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
@@ -39,7 +45,18 @@ const links = ['Work', 'Writing', 'Playground', 'About'];
       <span>© Wu Fei</span>
       <nav>
         <a href="https://github.com/wufei-png">GitHub</a>
-        <a href="mailto:wufeii.sjtu@gmail.com">Email</a>
+        <a id="email" href="mailto:wufeii.sjtu@gmail.com" title="Copy email address">Email</a>
+        <script>
+          const email = document.querySelector<HTMLAnchorElement>('#email')!;
+          if (navigator.clipboard) email.onclick = async event => {
+            event.preventDefault();
+            try {
+              await navigator.clipboard.writeText(email.href.slice(7));
+              email.textContent = 'Copied';
+              setTimeout(() => email.textContent = 'Email', 1200);
+            } catch { location.href = email.href; }
+          };
+        </script>
         <a href={base + 'rss.xml'}>RSS</a>
       </nav>
     </footer>

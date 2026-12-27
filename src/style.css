@@ -160,3 +160,19 @@ summary:hover, article button:hover, #contents a:hover, #contents [aria-current]
   #contents a { font-size: .83rem; color: var(--dim) }
   #chapter { display: none }
 }
+
+html.returning header .brand .signature mask path, .returning header nav { animation: none }
+#email { min-width: 3.5em; text-align: center }
+.post strong { display: inline-block }
+@media (hover: hover) {
+  article h2 button, .row .arrow { opacity: .45 }
+  article h2:hover button, article h2 button:focus-visible, .row:is(:hover,:focus-visible) .arrow { opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  header { view-transition-name: masthead }
+  header nav [aria-current]::after { view-transition-name: cursor-line; transform: scaleX(1); background: var(--accent) }
+  ::view-transition-group(*) { animation-duration: .24s; animation-timing-function: cubic-bezier(.2,.7,.2,1) }
+  .returning main > *, .returning .intro > * { animation: none }
+  details[open] > :not(summary) { animation: arrive .22s ease-out backwards }
+}
