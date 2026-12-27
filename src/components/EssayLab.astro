@@ -1,0 +1,101 @@
+---
+const { id } = Astro.props;
+const names = new Map([
+  ['grilling','四个决定，要问几轮？'],
+  ['local-optima','把团队目标换成关单数'],
+  ['human-control','一次发布，谁能叫停？'],
+  ['human-readable','同一段代码，两种阅读方式'],
+  ['code-shape','复制一次，还是抽出公共函数？'],
+]);
+---
+{names.has(id) && <details class="lab" data-kind={id} hidden>
+  <summary>小实验　·　{names.get(id)}</summary>
+  <div class="demo">
+    {id === 'grilling' && <Fragment>
+      <p>假设先确定文章的读者，才能讨论用语。配图和发布日期可以独立决定。试着调整一轮最多问几个问题。</p>
+      <label>每轮最多 <output>2</output> 题<input type="range" min="1" max="4" value="2"/></label>
+    </Fragment>}
+    {id === 'local-optima' && <Fragment>
+      <p>假设团队有 8 小时。修一个小问题用 1 小时，能帮到 2 人。解决一个阻塞问题用 4 小时，能帮到 20 人。各项影响互不重叠。</p>
+      <label>分给阻塞问题 <output>4</output> 小时<input type="range" min="0" max="8" value="4" step="4"/></label>
+    </Fragment>}
+    {id === 'code-shape' && <Fragment>
+      <p>两个页面都要显示日期。移动滑块，看看第二个页面改用本地时区后，差异会藏在哪里。</p>
+      <label>实现方式 <output>分别实现</output><input type="range" min="0" max="2" value="0"/></label>
+      <pre></pre>
+    </Fragment>}
+    {id === 'human-readable' && <Fragment>
+      <p>订单取消后要撤回一封待发邮件。你会先找什么？</p>
+      <button>找调用路径</button> <button>找设计原因</button>
+    </Fragment>}
+    {id === 'human-control' && <Fragment>
+      <p>模拟场景：助手准备把未复核的公告发到全员频道。选择一条审批规则，再试着暂停它。</p>
+      <button>自动发送</button> <button>等待审批</button> <button disabled>暂停</button>
+    </Fragment>}
+    <p class="result" role="status"></p>
+    <small>示意模型，供比较思路。没有连接真实系统。</small>
+  </div>
+</details>}
+<script>
+  const lab = document.querySelector<HTMLDetailsElement>('.lab');
+  if (lab) {
+    const first = document.querySelector('article h2');
+    if (first) first.before(lab);
+    lab.hidden = false;
+    const result = lab.querySelector<HTMLElement>('.result')!;
+    const slider = lab.querySelector('input');
+    const buttons = lab.querySelectorAll('button');
+    if (slider) {
+      const paint = () => {
+        const n = Number(slider.value);
+        const label = lab.querySelector('output')!;
+        label.textContent = String(n);
+        if (lab.dataset.kind === 'grilling') {
+          result.textContent = [
+            '', '4 轮。读者 → 用语 → 配图 → 日期。',
+            '2 轮。先问读者和配图，再问用语和日期。',
+            '2 轮。先问读者、配图和日期，再单独问用语。',
+            '仍需 2 轮。即使一次能问四题，用语也要等读者确定后再问。',
+          ][n];
+        } else if (lab.dataset.kind === 'local-optima') {
+          result.textContent = '关闭 ' + (8-n+n/4) + ' 个问题，帮助 ' + ((8-n)*2+n*5) + ' 人。';
+        } else {
+          label.textContent = ['分别实现','提取公共函数','需求分化'][n];
+          lab.querySelector('pre')!.textContent = [
+            'feed:  date.toISOString()\nnotes: date.toISOString()',
+            'feed:  formatDate(date)\nnotes: formatDate(date)',
+            'feed:  formatDate(date, "UTC")\nnotes: formatDate(date, "local")',
+          ][n];
+          result.textContent = ['两处各自说明格式。','一处修改会影响两个页面。','共享函数开始承接两个页面的差异。'][n];
+        }
+      };
+      slider.oninput = paint;
+      paint();
+    } else if (lab.dataset.kind === 'human-readable') {
+      buttons[0].onclick = () => result.textContent = 'cancelOrder → cancelReminder → queue.remove。你找到了改动位置，但还不知道为什么要撤回。';
+      buttons[1].onclick = () => result.textContent = '取消后发出的提醒曾让用户以为订单仍然有效。再看调用路径，试着找出应该补哪条测试。';
+    } else {
+      buttons[0].onclick = () => { buttons[2].disabled = false; result.textContent = '公告已模拟发出。现在还能暂停吗？'; };
+      buttons[1].onclick = () => { buttons[2].disabled = false; result.textContent = '公告仍在等待。现在可以暂停。'; };
+      let waiting = false;
+      buttons[0].addEventListener('click', () => waiting = false);
+      buttons[1].addEventListener('click', () => waiting = true);
+      buttons[2].onclick = () => {
+        result.textContent = waiting ? '已暂停，公告没有发出。' : '已经晚了。暂停只能阻止下一次发送。';
+        buttons[2].disabled = true;
+      };
+    }
+  }
+</script>
+<style>
+  .lab { margin: 30px 0; border-block:1px solid var(--line); padding:8px 0 }
+  .lab summary { color:var(--copy); font-size:15px }
+  .demo { font-size:15px; line-height:1.8; padding-bottom:10px }
+  .demo button { color:var(--ink); background:var(--bg); font:inherit; cursor:pointer; padding:4px 12px; border:1px solid var(--line); border-radius:18px }
+  .demo button:hover { border-color:var(--accent) }
+  .demo button:disabled { opacity:.5 }
+  .demo input { display:block; width:100%; margin:18px 0; accent-color:var(--accent) }
+  .demo small { color:var(--dim) }
+  .demo pre { background:var(--line); white-space:pre-wrap }
+  .result { color:var(--accent) }
+</style>

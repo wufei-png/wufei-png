@@ -17,7 +17,7 @@ function copyButton(label: string, text: () => string) {
   return button;
 }
 
-for (const block of article.querySelectorAll('pre')) {
+for (const block of article.querySelectorAll('pre:has(code)')) {
   const button = copyButton('复制代码', () => block.innerText);
   button.className = 'copy-code';
   block.before(button);

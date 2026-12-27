@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import EssayLab from '../../components/EssayLab.astro';
 import Page from '../../components/Page.astro';
 import { base, month, writing, seriesName, projects, related } from '../../library';
 
@@ -31,7 +32,7 @@ const { title, english, summary, date, part } = post.data;
     <button id="chapter" hidden></button>
     <a id="resume" hidden></a>
   </Fragment>}
-  <article><Content /></article>
+  <article><Content /><EssayLab id={post.id} /></article>
   {project && <p>相关项目　<a href={base+'work/#'+project[2]}>{project[0]} →</a></p>}
   {part && <section class="series">
     <h2>{name} <small>{index+1} / {series.length}</small></h2>
