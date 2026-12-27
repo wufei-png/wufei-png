@@ -1,0 +1,28 @@
+---
+import Page from '../components/Page.astro';
+import { base } from '../library';
+---
+<Page title="Lost in orbit" description="This page could not be found.">
+  <div class="lost">
+    <svg viewBox="0 0 240 160" width="220" aria-hidden="true">
+      <g transform="rotate(-24 120 80)">
+        <ellipse cx="120" cy="80" rx="102" ry="39" stroke="var(--line)" fill="none" />
+        <ellipse cx="120" cy="80" rx="102" ry="39" transform="rotate(60 120 80)" stroke="var(--line)" fill="none" />
+        <circle cx="18" cy="80" r="4" fill="var(--accent)" />
+        <circle cx="171" cy="113.8" r="3" fill="currentColor" />
+        <circle cx="171" cy="46.2" r="3" fill="currentColor" />
+      </g>
+    </svg>
+    <p class="meta">404</p>
+    <h1>Lost in orbit.</h1>
+    <p>This page has drifted away.</p>
+    <p><a href={base}>Home</a>　<a href={base+'writing/'}>Writing</a></p>
+  </div>
+</Page>
+<style>
+  .lost { text-align:center; padding:5vh 0 }
+  @media(prefers-reduced-motion:no-preference) {
+    svg { animation: turn 3s ease-out both }
+    @keyframes turn { from { transform:rotate(-45deg) } to { transform:rotate(0) } }
+  }
+</style>

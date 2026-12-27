@@ -176,3 +176,4 @@ html.returning header .brand .signature mask path, .returning header nav { anima
   .returning main > *, .returning .intro > * { animation: none }
   details[open] > :not(summary) { animation: arrive .22s ease-out backwards }
 }
+@media(max-width:410px) { footer { flex-wrap:wrap; gap:6px 18px; font-size:12px } }

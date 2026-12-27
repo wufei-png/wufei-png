@@ -1,0 +1,16 @@
+---
+import Page from '../components/Page.astro';
+import {base} from '../library';
+---
+<Page title="Colophon" description="The type, ink, code and publishing process behind Wu Fei’s website.">
+  <h1>Colophon</h1>
+  <p>I wanted a place where a technical essay and a tiny train inside a crystal could sit a few clicks apart.</p>
+  <h2>Type and ink</h2>
+  <p>Latin text is set in Geist. Chinese titles use a local Song typeface where available. The signature starts as seven paths. <a href="https://github.com/steveruizok/perfect-freehand">Perfect Freehand</a> gives each stroke its weight, and an SVG mask follows the pen.</p>
+  <h2>Three bodies</h2>
+  <p>The little mark in the browser tab has a larger companion in the <a href={base+'playground/#orbit'}>Playground</a>. The UTC date seeds a three-body simulation. Shared links reproduce the starting conditions. An SVG preserves the trails at the moment you save it.</p>
+  <h2>Publishing</h2>
+  <p>I keep my essays in <a href="https://github.com/wufei-png/articles">Markdown</a>. Astro builds the site and the <a href={base+'rss.xml'}>RSS feed</a> for GitHub Pages. The last chapter you reached stays in your browser. You can clear it by finishing the article or clearing site data.</p>
+  <h2>Earlier work</h2>
+  <p>The <a href={base+'portfolio.html'}>previous portfolio</a> used larger illustrations and interactive demos. You can also <a href="https://github.com/wufei-png/wufei-png">browse the source</a>.</p>
+</Page>

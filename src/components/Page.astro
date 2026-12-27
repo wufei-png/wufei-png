@@ -4,7 +4,7 @@ import '../style.css';
 import Signature from './Signature.astro';
 import { base } from '../library';
 const { title, description, article = false, image } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site);
+const url = new URL(Astro.url.pathname === base + '404/' ? base + '404.html' : Astro.url.pathname, Astro.site);
 const links = ['Work', 'Writing', 'Playground', 'About'];
 ---
 <!doctype html>
@@ -42,7 +42,7 @@ const links = ['Work', 'Writing', 'Playground', 'About'];
     </header>
     <main id="main"><slot /></main>
     <footer lang="en">
-      <span>© Wu Fei</span>
+      <a href={base+"colophon/"} title="How this site was made">© Wu Fei · Colophon</a>
       <nav>
         <a href="https://github.com/wufei-png">GitHub</a>
         <a id="email" href="mailto:wufeii.sjtu@gmail.com" title="Copy email address">Email</a>
