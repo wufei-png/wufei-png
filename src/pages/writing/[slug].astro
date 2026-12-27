@@ -1,5 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
 import { base, month, writing, seriesName, projects, related } from '../../library';
@@ -18,12 +17,9 @@ const project = projects.find(row => row[2] === related.get(post.id));
 const index = series.findIndex(item => item.id === post.id);
 const { Content, headings } = await render(post);
 const sections = headings.filter(heading => heading.depth === 2);
-const illustrations = import.meta.glob<{default: ImageMetadata}>('../../generated-posts/images/*/*.{png,jpg,jpeg,webp}');
-const cover = Object.entries(illustrations).find(([path]) => path.includes('/' + post.id + '/'));
-const preview = cover && await getImage({src: (await cover[1]()).default, width: 1200, format: 'jpg'});
 const { title, english, summary, date, part } = post.data;
 ---
-<Page title={title} description={summary} image={preview?.src} article>
+<Page title={title} description={summary} image={base+'cards/'+post.id+'.png'} article>
   <div class="meta" lang="en"><a href={base + 'writing/'}>← Writing</a>　{month(date)} {part && ' · ' + (index+1) + ' / ' + series.length}</div>
   <h1 style={'view-transition-name:essay-' + post.id}>{title}</h1>
   <details class="summary" lang="en"><summary>English summary</summary><aside><strong>{english}</strong><p>{summary}</p></aside></details>
