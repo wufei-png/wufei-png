@@ -42,7 +42,8 @@ const posts = await writing();
   .story a:hover { color: var(--accent) }
   figure { margin: 16px 0 }
   figcaption { font-size: .82rem; color: var(--dim); padding: 5px 0 }
-  .bar { display: grid; grid-template-columns: 3em 1fr 7em 6em; align-items: center; gap: 6px; font: 12px/2 ui-monospace, monospace }
+  .bar { display: grid; grid-template-columns: 3em minmax(0,1fr) 11ch 9ch; align-items: center; gap: 6px; font: 12px/2 ui-monospace, monospace }
+  .bar span { white-space: nowrap }
   .bar i { background: var(--dim); height: 4px }
   .bar:nth-of-type(3) i { background: var(--accent) }
 </style>

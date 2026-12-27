@@ -71,6 +71,7 @@ article td, article th { padding: 9px; border: 1px solid var(--line); min-width:
 img { width: 100%; height: auto; display: block; border-radius: 6px }
 article img { margin: 32px 0 }
 html[lang=zh-CN] h1 { margin-top: 20px; font-size: 2rem; letter-spacing: 0; line-height: 1.45; font-weight: 600 }
+h1 bdi { display: inline-block; max-width: 100% }
 aside, .note { font-size: .94rem; color: var(--dim) }
 aside { border-bottom: 1px solid var(--line); padding-bottom: 22px }
 aside p { color: inherit; margin: 4px 0 0 }

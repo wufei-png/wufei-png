@@ -75,11 +75,14 @@ const names = new Map([
       buttons[0].onclick = () => result.textContent = 'cancelOrder → cancelReminder → queue.remove。你找到了改动位置，但还不知道为什么要撤回。';
       buttons[1].onclick = () => result.textContent = '取消后发出的提醒曾让用户以为订单仍然有效。再看调用路径，试着找出应该补哪条测试。';
     } else {
-      buttons[0].onclick = () => { buttons[2].disabled = false; result.textContent = '公告已模拟发出。现在还能暂停吗？'; };
-      buttons[1].onclick = () => { buttons[2].disabled = false; result.textContent = '公告仍在等待。现在可以暂停。'; };
       let waiting = false;
-      buttons[0].addEventListener('click', () => waiting = false);
-      buttons[1].addEventListener('click', () => waiting = true);
+      for (const [i, button] of [buttons[0], buttons[1]].entries()) {
+        button.onclick = () => {
+          waiting = i === 1;
+          buttons[2].disabled = false;
+          result.textContent = waiting ? '公告仍在等待。现在可以暂停。' : '公告已模拟发出。现在还能暂停吗？';
+        };
+      }
       buttons[2].onclick = () => {
         result.textContent = waiting ? '已暂停，公告没有发出。' : '已经晚了。暂停只能阻止下一次发送。';
         buttons[2].disabled = true;

@@ -22,7 +22,7 @@ const { title, english, summary, date, part } = post.data;
 ---
 <Page title={title} description={summary} image={base+'cards/'+post.id+'.png'} article>
   <div class="meta" lang="en"><a href={base + 'writing/'}>← Writing</a>　{month(date)} {part && ' · ' + (index+1) + ' / ' + series.length}</div>
-  <h1 style={'view-transition-name:essay-' + post.id}>{title}</h1>
+  <h1 style={'view-transition-name:essay-' + post.id}>{title.split(/(?<=，)/).map(phrase => <bdi>{phrase}</bdi>)}</h1>
   <details class="summary" lang="en"><summary>English summary</summary><aside><strong>{english}</strong><p>{summary}</p></aside></details>
   {post.id === 'feishu-shadow-agent' && <p class="note">文中提到的 Codex 直连已归档。<a href="https://github.com/wufei-png/feishu-shadow-agent">查看当前用法 ↗</a></p>}
   {sections.length >= 3 && <Fragment>

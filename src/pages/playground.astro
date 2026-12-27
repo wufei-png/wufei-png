@@ -33,7 +33,7 @@ const assets = base + 'assets/';
   <figure data-three-body>
     <canvas data-orbit-canvas aria-label="Trails of three bodies moving under mutual gravity" hidden></canvas>
     <button type="button" data-orbit-toggle hidden>Pause</button>
-    <button type="button" data-orbit-new hidden>New orbit ↗</button>
+    <button type="button" data-orbit-new hidden>New orbit</button>
     <button type="button" data-share hidden>Copy link</button>
     <button type="button" data-export hidden>Save SVG</button>
     <noscript>Enable JavaScript to run the simulation.</noscript>
@@ -47,5 +47,10 @@ const assets = base + 'assets/';
   figure { margin: 0 }
   canvas { width: 100%; height: clamp(230px, 55vw, 340px); background: #f5f3ef; border-radius: 6px }
   button { font: inherit; font-size: .9rem; color: var(--copy); border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; background: none; margin: 10px 8px 0 0; cursor: pointer }
+  @media(max-width:500px) {
+    figure { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+    canvas { grid-column:1/-1; margin-bottom:6px }
+    figure button { margin:0; padding:8px; font-size:.86rem }
+  }
   button:hover { border-color: var(--dim) }
 </style>
