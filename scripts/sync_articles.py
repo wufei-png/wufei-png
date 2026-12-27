@@ -52,6 +52,8 @@ def generate(source, output):
         if any(not isinstance(meta[k], str) or not meta[k].strip() for k in ('english', 'summary')):
             raise ValueError(f'English title and summary required for {slug}')
 
+        if 'series' in entry:
+            meta['series'] = entry['series']
         image_count = 0
 
         def image(match):
@@ -70,6 +72,13 @@ def generate(source, output):
         if len(IMAGE.findall(body)) != body.count('!['):
             raise ValueError(f'Unsupported image syntax in {slug}')
         body = IMAGE.sub(image, body)
+        # On the web, let a short opening scene precede the cover.
+        if slug in {'feishu-shadow-agent', 'worktree-triage', 'human-readable', 'many-structures'}:
+            blocks = body.strip().split('\n\n')
+            if len(blocks) >= 3 and IMAGE.fullmatch(blocks[0]):
+                position = 2 if blocks[2].startswith('>') else 1
+                blocks.insert(position, blocks.pop(0))
+                body = '\n' + '\n\n'.join(blocks) + '\n'
         front = ''.join(f'{key}: {json.dumps(value, ensure_ascii=False)}\n' for key, value in meta.items())
         (output / f'{slug}.md').write_text(f'---\n{front}---\n{body}')
 

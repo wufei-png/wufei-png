@@ -2,31 +2,48 @@
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Page from '../../components/Page.astro';
-import { base, month, writing } from '../../library';
+import { base, month, writing, seriesName } from '../../library';
 
 export async function getStaticPaths() {
   const posts = await writing();
-  const series = posts.filter(post => post.data.part).sort((a,b) => a.data.part! - b.data.part!);
-  return posts.map(post => ({ params: { slug: post.id }, props: { post, series } }));
+  return posts.map(post => {
+    const name = seriesName(post);
+    const series = name ? posts.filter(item => seriesName(item) === name)
+      .sort((a,b) => a.data.part! - b.data.part!) : [];
+    return { params: { slug: post.id }, props: { post, series, name } };
+  });
 }
-const { post, series } = Astro.props;
-const { Content } = await render(post);
+const { post, series, name } = Astro.props;
+const index = series.findIndex(item => item.id === post.id);
+const { Content, headings } = await render(post);
+const sections = headings.filter(heading => heading.depth === 2);
 const illustrations = import.meta.glob<{default: ImageMetadata}>('../../generated-posts/images/*/*.{png,jpg,jpeg,webp}');
 const cover = Object.entries(illustrations).find(([path]) => path.includes('/' + post.id + '/'));
 const preview = cover && await getImage({src: (await cover[1]()).default, width: 1200, format: 'jpg'});
 const { title, english, summary, date, part } = post.data;
 ---
 <Page title={title} description={summary} image={preview?.src} article>
-  <div class="meta" lang="en"><a href={base + 'writing/'}>← Writing</a>　{month(date)} {part && ' · Part ' + part + ' of 5'}</div>
-  <h1>{title}</h1>
-  <aside lang="en"><strong>{english}</strong><p>{summary}</p></aside>
-  {post.id === 'feishu-shadow-agent' && <p class="note">版本说明：本文记录的是 2026 年 12 月初的用法。Codex 直连模式现已归档，部署前请查看<a href="https://github.com/wufei-png/feishu-shadow-agent">当前项目说明</a>。</p>}
+  <div class="meta" lang="en"><a href={base + 'writing/'}>← Writing</a>　{month(date)} {part && ' · ' + (index+1) + ' / ' + series.length}</div>
+  <h1 style={'view-transition-name:essay-' + post.id}>{title}</h1>
+  <details class="summary" lang="en"><summary>English summary</summary><aside><strong>{english}</strong><p>{summary}</p></aside></details>
+  {post.id === 'feishu-shadow-agent' && <p class="note">文中提到的 Codex 直连已归档。<a href="https://github.com/wufei-png/feishu-shadow-agent">查看当前用法 ↗</a></p>}
+  {sections.length >= 3 && <Fragment>
+    <details id="contents"><summary>目录 · {sections.length} 节</summary>
+      {sections.map(({slug,text}, i) => <a href={'#' + slug}><span class="meta">{String(i+1).padStart(2,'0')}</span>{text}</a>)}
+    </details>
+    <button id="chapter" hidden></button>
+    <a id="resume" hidden></a>
+  </Fragment>}
   <article><Content /></article>
-  {part && <section>
-    <h2>系列文章 · AI 与软件工程</h2>
-    {series.map(({id, data}) => <a class="row" aria-current={id === post.id ? 'page' : undefined} href={base + 'writing/' + id + '/'}>
-      <span class="meta">0{data.part}</span><span>{data.title}</span>
-    </a>)}
+  {part && <section class="series">
+    <h2>{name} <small>{index+1} / {series.length}</small></h2>
+    <nav aria-label="系列进度">{series.map(({id,data}, i) =>
+      <a href={base+'writing/'+id+'/'} aria-label={data.title} title={data.title} aria-current={i===index?'page':undefined} class:list={{read:i<index}} />)}</nav>
+    {[series[index-1],series[index+1]].map((item,i) => item &&
+      <a class="row" href={base+'writing/'+item.id+'/'}><span class="meta">{i?'下一篇':'上一篇'}</span>{item.data.title}</a>)}
   </section>}
   <p><a href={base + 'writing/'}>← 全部文章</a></p>
 </Page>
+<script>
+  import '../../reader';
+</script>

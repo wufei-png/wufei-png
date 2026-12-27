@@ -10,7 +10,8 @@ const posts = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     order: z.number(),
-    part: z.number().optional(),
+    part: z.number().int().positive().optional(),
+    series: z.string().trim().min(1).optional(),
   }),
 });
 

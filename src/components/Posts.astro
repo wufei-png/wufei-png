@@ -1,18 +1,20 @@
 ---
-import { base, writing, month } from '../library';
+import { base, writing, month, seriesName } from '../library';
 const { latest = false } = Astro.props;
 const posts = await writing();
-const groups = latest ? [posts.slice(0, 3)] : [
-  posts.filter(post => !post.data.part),
-  posts.filter(post => post.data.part).sort((a,b) => a.data.part! - b.data.part!)
-];
+const groups = latest ? [''] : [...new Set(posts.map(seriesName))].sort();
 ---
-{groups.map((group, index) => <Fragment>
-  {index === 1 && <h2 id="series">AI and the shape of software <small>Five essays</small></h2>}
-  {group.map(({ id, data }) => (
-    <a class="row post" href={base + 'writing/' + id + '/'}>
-      <span><strong lang="zh-CN">{data.title}</strong>{!latest && <small>{data.english}</small>}</span>
-      <span class="meta">{!latest && data.part ? 'Part 0' + data.part : month(data.date)}</span>
-    </a>
-  ))}
-</Fragment>)}
+{groups.map(name => {
+  const rows = latest ? posts.slice(0, 3) : posts.filter(post => seriesName(post) === name);
+  if (name) rows.sort((a,b) => a.data.part! - b.data.part!);
+  return <Fragment>
+    {!latest && <h2>{name || 'Field notes'} <small>{rows.length} {rows.length === 1 ? 'essay' : 'essays'}</small></h2>}
+    {rows.map(({ id, data }) => (
+      <a class:list={['row','post',{latest}]} href={base + 'writing/' + id + '/'}>
+        <span><strong lang={latest ? 'en' : 'zh-CN'} style={'view-transition-name:essay-' + id}>{latest ? data.english : data.title}</strong>
+        {!latest && <small>{data.english}</small>}</span>
+        <span class="meta">{latest ? '中文' : data.part ? 'Part ' + String(data.part).padStart(2,'0') : month(data.date)}</span>
+      </a>
+    ))}
+  </Fragment>
+})}

@@ -2,7 +2,7 @@
 import Page from '../components/Page.astro';
 import Projects from '../components/Projects.astro';
 import Posts from '../components/Posts.astro';
-import { base } from '../library';
+import { base, currently } from '../library';
 ---
 <Page description="Wu Fei writes about software, builds AI agents and works on computer vision.">
   <script is:inline>
@@ -11,13 +11,13 @@ import { base } from '../library';
   </script>
   <div class="intro">
     <h1>Wu Fei <span lang="zh-CN">吴非</span></h1>
-    <p>I build AI agents and backend services for computer vision at SenseTime.</p>
-    <p>I contribute to open source and write about how coding agents change the way we design, read and maintain software.</p>
+    <p>I build visual agents at SenseTime. I also make tools for people who write code with AI.</p>
   </div>
   <h2><a href={base + 'work/'}>Selected work <span class="arrow">→</span></a></h2>
   <Projects count={3} />
   <h2><a href={base + 'writing/'}>Writing <span class="arrow">→</span></a></h2>
   <Posts latest />
   <h2><a href={base + 'contributions/'}>Open source <span class="arrow">→</span></a></h2>
-  <p>Recent work includes making search handle Chinese queries in Vercel Skills and keeping slide exports in order in Slidev.</p>
+  <p>I helped Vercel Skills handle Chinese searches and fixed slide selection in Slidev exports.</p>
+  {currently && <p class="now"><span>Currently</span> {currently}</p>}
 </Page>
