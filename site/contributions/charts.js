@@ -1,3 +1,4 @@
+import { t } from './locale.js'
 function library(name, file, github, hint) {
   let ready
   return { name, hint, url: 'https://github.com/' + github, load() {
@@ -11,9 +12,9 @@ function library(name, file, github, hint) {
   }}
 }
 export const engines = {
-  map: library('Cytoscape.js','cytoscape','cytoscape/cytoscape.js','拖动画布 · 滚轮缩放 · 点击节点聚焦 · 橙线表示关闭关联'),
-  space: library('3d-force-graph','3d-force-graph','vasturiano/3d-force-graph','拖动旋转 · 滚轮缩放 · 点击星点聚焦 · 橙线表示关闭关联'),
-  sun: library('Apache ECharts','echarts','apache/echarts','内圈选仓库 · 外圈选 PR 或 Issue · 每格一条贡献')
+  map: library('Cytoscape.js','cytoscape','cytoscape/cytoscape.js',t('Drag to pan · Scroll to zoom · Select a node · Orange links show closing references','拖动画布 · 滚轮缩放 · 点击节点聚焦 · 橙线表示关闭关联')),
+  space: library('3d-force-graph','3d-force-graph','vasturiano/3d-force-graph',t('Drag to rotate · Scroll to zoom · Select a star · Orange links show closing references','拖动旋转 · 滚轮缩放 · 点击星点聚焦 · 橙线表示关闭关联')),
+  sun: library('Apache ECharts','echarts','apache/echarts',t('Inner ring: repositories · Outer ring: PRs and issues','内圈选仓库 · 外圈选 PR 或 Issue · 每格一条贡献'))
 }
 const tau = 2 * Math.PI
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -147,7 +148,7 @@ function sunChart(mount, groups, pick, selected) {
   const palette = ['#426aa4','#6f59ac','#307f90','#425586','#76508d','#386696']
   chart.setOption({
     animation:!reduce,
-    title:{text:String(count),subtext:groups.length+' 个仓库',left:'center',top:'center',
+    title:{text:String(count),subtext:groups.length+t(' repos',' 个仓库'),left:'center',top:'center',
       textStyle:{color:'#fff',fontSize:32},subtextStyle:{color:'#acbdd9',fontSize:13}},
     series:[{type:'sunburst',radius:['24%','92%'],sort:null,nodeClick:false,
       emphasis:{focus:'ancestor'}, itemStyle:{borderColor:'#0d1423',borderWidth:1},
@@ -196,7 +197,7 @@ function spaceChart(mount, data, pick, repo) {
   controls.autoRotateSpeed = .65
   function rotate(flag) {
     controls.autoRotate = flag
-    spin.textContent = flag?'暂停旋转':'开始旋转'
+    spin.textContent = flag?t('Pause','暂停旋转'):t('Rotate','开始旋转')
   }
   rotate(!reduce)
   spin.hidden = false

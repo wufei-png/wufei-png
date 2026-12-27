@@ -97,3 +97,25 @@ dialog::backdrop { background: #030712bb }
   background-position: 0 0, 38px 23px, 13px 35px;
   background-size: 91px 87px, 71px 53px, 127px 119px;
 }
+html[lang="en"] [lang="zh-CN"], html[lang="zh-CN"] [lang="en"] { display: none }
+.tools { display: flex; align-items: center; gap: 12px }
+#story span { float: none }
+#story > span:last-child { float: right }
+nav button { min-width: 0 }
+.list-only main { display: block; height: auto; max-width: 780px; margin: auto }
+.list-only #scene, .list-only footer { display: none }
+.list-only aside { border: none; background: none }
+.list-only #list { max-height: none }
+.list-only section { background: none }
+@media(max-width:1050px) {
+  header { padding-inline: 14px }
+  nav button { padding-inline: 7px }
+}
+@media(max-width:850px) {
+  nav small, .brand svg { display: none }
+  .tools { gap: 6px; font-size: 12px }
+  nav { font-size: 13px }
+  .brand h1 { font-size: 16px }
+  #stage { font-size: 13px }
+  #list { overflow-wrap: anywhere }
+}
