@@ -45,8 +45,6 @@ class ProfileContractTests(unittest.TestCase):
     def test_short_profile_limits_navigation_and_contacts(self):
         profile = self.root / "README.md"
         original = profile.read_text()
-        profile.write_text(original.replace("#han-meng", "#missing-film"))
-        self.assert_rejected("expected website")
         profile.write_text(original + "[Extra](https://example.com)")
         self.assert_rejected("expected website")
         profile.write_text(original + "visitor@example.org")

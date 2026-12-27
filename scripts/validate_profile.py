@@ -211,13 +211,13 @@ def validate(root):
         return errors
     profile = root / "README.md"
     base = "https://wufei-png.github.io/wufei-png/"
-    expected = [base + "playground/#han-meng", base, base + "writing/", base + "work/", "mailto:" + registry["public_contacts"][0]]
+    expected = [base, base + "writing/", base + "work/", "mailto:" + registry["public_contacts"][0]]
     try:
         intro = visible_source(profile.read_text(encoding="utf-8"))
     except (OSError, UnicodeError) as exc:
         return [f"README.md: cannot read document ({type(exc).__name__})"]
     if links(intro) != expected:
-        errors.append("README.md: expected website, writing, projects and approved email after the featured film")
+        errors.append("README.md: expected website, writing, projects and approved email only")
     if set(EMAIL.findall(intro)) - set(registry["public_contacts"]):
         errors.append("README.md: unapproved contact")
     readme_path = root / "docs/profile-2026-12-19.md"

@@ -138,7 +138,7 @@ main:has(.intro) h2 { margin-top: 34px }
 .now span { color: var(--ink); margin-right: 6px; font-weight: 550 }
 html[lang=zh-CN] h1 { font-family: 'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif; margin-bottom: 14px }
 article { line-height: 1.9; margin-top: 22px }
-article h2, #contents, #han-meng { scroll-margin-top: 32px }
+article h2, #contents { scroll-margin-top: 32px }
 article h2 button, .copy-code, #chapter { cursor: pointer; color: var(--dim); font: 13px/1.6 system-ui; background: var(--bg); border: 0; padding: 6px 9px }
 article h2 button { font-size: .85rem; margin-left: 4px }
 .copy-code { display: block; margin: 0 0 -12px auto }
