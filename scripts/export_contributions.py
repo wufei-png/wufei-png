@@ -35,6 +35,7 @@ def collect(kind):
         merged = item.get('pull_request', {}).get('merged_at')
         yield item['node_id'], dict(repo=repo, number=item['number'], kind=kind,
                                     title=item['title'], date=item['created_at'][:10],
+                                    created_at=item['created_at'], merged_at=merged,
                                     state='merged' if merged else item['state'])
 
 

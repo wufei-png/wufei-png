@@ -19,13 +19,17 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(synced.date(), as_of)
         self.assertTrue(self.items)
         for row in self.items:
-            self.assertEqual(set(row) - {'targets'}, {'repo', 'number', 'kind', 'state', 'title', 'date'})
+            self.assertEqual(set(row) - {'targets'}, {'repo', 'number', 'kind', 'state', 'title', 'date', 'created_at', 'merged_at'})
             self.assertRegex(row['repo'], r'^[\w.-]+/[\w.-]+$')
             self.assertNotEqual(row['repo'].split('/')[0].lower(), AUTHOR)
             self.assertGreater(row['number'], 0)
             self.assertLessEqual(date.fromisoformat(row['date']), as_of)
             self.assertIn(row['kind'], ('pr', 'issue'))
             self.assertIn(row['state'], ('open', 'closed', 'merged'))
+            self.assertEqual(row['date'], row['created_at'][:10])
+            self.assertEqual(bool(row['merged_at']), row['state'] == 'merged')
+            if row['merged_at']:
+                self.assertLessEqual(datetime.fromisoformat(row['created_at']), datetime.fromisoformat(row['merged_at']))
             if row['kind'] == 'issue':
                 self.assertNotEqual(row['state'], 'merged')
                 self.assertNotIn('targets', row)

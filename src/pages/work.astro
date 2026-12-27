@@ -2,18 +2,14 @@
 import Page from '../components/Page.astro';
 import Projects from '../components/Projects.astro';
 import { base } from '../library';
+import { recentMerges, readableTitle } from '../merges.mjs';
 import snapshot from '../../site/contributions/data.json';
 const searches = [
   ['Merged PRs', 'https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+is%3Apublic+author%3Awufei-png+-user%3Awufei-png'],
   ['Issues', 'https://github.com/search?type=issues&q=is%3Aissue+is%3Apublic+involves%3Awufei-png'],
   ['Reviews', 'https://github.com/search?type=pullrequests&q=is%3Apr+is%3Apublic+reviewed-by%3Awufei-png+-author%3Awufei-png+repo%3Ahuggingface%2Flerobot+repo%3Aslidevjs%2Fslidev'],
 ];
-const seen = new Set();
-const recent = snapshot.items.filter(item => {
-  if (item.state !== 'merged' || seen.has(item.repo)) return false;
-  seen.add(item.repo);
-  return true;
-}).slice(0, 4);
+const recent = recentMerges(snapshot.items);
 ---
 <Page title="Work" description="Open-source software, developer tools and computer vision projects by Wu Fei.">
   <h1>Work</h1>
@@ -25,9 +21,9 @@ const recent = snapshot.items.filter(item => {
     {searches.map(([label, url]) => <a href={url}>{label} <span aria-hidden="true">↗</span></a>)}
   </nav>
   <p class="scope">Merged PRs in other projects, issues I’ve participated in, and my reviews in LeRobot and Slidev.</p>
-  <h3>Recent merges <span class="meta">{snapshot.asOf}</span></h3>
-  {recent.map(({repo, number, title}) => <a class="row" href={'https://github.com/' + repo + '/pull/' + number}>
-    <span><strong>{repo} · #{number}</strong><small>{title}</small></span><span class="arrow">↗</span>
+  <h3>Recent merges <span class="meta">UTC</span></h3>
+  {recent.map(({repo, number, title, merged_at}) => <a class="row" href={'https://github.com/' + repo + '/pull/' + number}>
+    <span><strong>{repo} · #{number}</strong><small>{readableTitle(title)}</small></span><time class="meta" datetime={merged_at}>{merged_at.slice(0,10)}</time>
   </a>)}
   <p><a href={base + 'contributions/'}>Explore the Contribution Atlas →</a></p>
   <h2>Interactive portfolio</h2>
