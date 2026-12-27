@@ -9,7 +9,7 @@ import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = 'f9e06dadfcb7e4692133a794702f6c7aa2b514bb'
+REVISION = '89b4b68b4af1527ef81e5f3b7ed68dfcd93c26a1'
 SOURCE = 'https://github.com/wufei-png/contribtour.git'
 DEST = ROOT / 'src/generated-tour'
 AUTHOR = 'wufei-png'
