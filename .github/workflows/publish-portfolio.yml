@@ -42,7 +42,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.publish == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -55,16 +55,17 @@ jobs:
           python3 scripts/validate_profile.py
           python3 -m unittest discover -s tests
           node --test workers/portfolio-ask/ask.test.mjs tests/test_three_body.cjs tests/merges.test.mjs
-      - name: Refresh public PRs and issues for the Pages artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/export_contributions.py
-      - name: Validate the refreshed atlas
-        run: python3 -m unittest discover -s tests -p 'test_contributions.py' -v
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Build ContribTour and refresh the compatible Atlas snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/prepare_tour.py
+          cp src/generated-tour/data.json site/contributions/data.json
+          python3 -m unittest discover -s tests -p 'test_contributions.py' -v
       - name: Build and check the static site
         run: |
           if ! fc-list :lang=zh | grep -q .; then
@@ -73,6 +74,7 @@ jobs:
           fi
           npm ci --ignore-scripts
           npm run build
+          python3 scripts/install_tour.py
           python3 scripts/check_site.py
       - name: Package static site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

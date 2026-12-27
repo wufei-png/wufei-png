@@ -1,0 +1,27 @@
+{
+  "name": "Wu Fei",
+  "featured": [
+    {
+      "ref": "slidevjs/slidev#2960",
+      "alias": "slidev",
+      "title": "Keep unselected slides out of exports",
+      "summary": "Browser exports could include slides outside the preview selection, along with their speaker notes. The fix applies the same selection to PNG and PowerPoint exports.",
+      "zh": "导出时只保留选中的幻灯片",
+      "summaryZh": "浏览器导出时可能包含预览中未选中的幻灯片及其演讲者备注。修复后，PNG 和 PowerPoint 导出都遵循预览的选择范围。"
+    },
+    {
+      "ref": "vercel-labs/skills#3134",
+      "title": "Search for skills in Chinese and accented text",
+      "summary": "The interactive search field now accepts printable Unicode characters.",
+      "zh": "用中文和带重音的文字搜索技能",
+      "summaryZh": "交互式搜索框支持输入可打印的 Unicode 字符。"
+    },
+    {
+      "ref": "aaif-goose/goose#14000",
+      "title": "Test an MCP connection before saving",
+      "summary": "The desktop app lets you check the connection while configuring an MCP extension.",
+      "zh": "保存前测试 MCP 连接",
+      "summaryZh": "在桌面端配置 MCP 扩展时，可以先检查连接，再保存设置。"
+    }
+  ]
+}

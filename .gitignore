@@ -4,3 +4,4 @@ node_modules/
 .astro/
 dist/
 src/generated-posts/
+src/generated-tour/
