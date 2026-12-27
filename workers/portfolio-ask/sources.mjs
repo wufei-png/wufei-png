@@ -63,9 +63,9 @@ export const sources = {
     note: "Packages a still reference image and motion brief as a looping transparent WebP sticker, with technical and visual checks before delivery.",
   },
   musicVideo: {
-    title: "Xiang Yu and Yu Ji · Watch on Bilibili",
-    url: "https://www.bilibili.com/video/BV1mUWa6AEdd/",
-    note: "AI MV is a pixel-art music video about Xiang Yu and Yu Ji. Bilibili is the viewing link.",
+    title: "陈默之《寒梦》｜未曾抵达的长安 · Watch on Bilibili",
+    url: "https://www.bilibili.com/video/BV1RWSwzMEJ2/",
+    note: "寒梦 (Han Meng) is an AI music video for a song by 陈默之. Two people dream of a life together in Chang’an before their tea cools.",
   },
   musicRepo: {
     title: "AI MV · Production repository",
