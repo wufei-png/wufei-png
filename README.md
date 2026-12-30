@@ -1,4 +1,4 @@
-### Wu Fei · 吴非
+### Wu Fei
 
 I build AI agents and backend services for image and video analysis.
 
