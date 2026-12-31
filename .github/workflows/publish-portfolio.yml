@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      reuse_published_tour:
+        description: Publish articles using the current public contribution snapshot
+        type: boolean
+        default: false
   schedule:
     # 02:17, 08:17, 14:17 and 20:17 in Shanghai.
     - cron: '17 */6 * * *'
@@ -63,7 +68,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/prepare_tour.py
+          if [[ "${{ inputs.reuse_published_tour }}" == "true" ]]; then
+            python3 scripts/prepare_tour.py --published
+          else
+            python3 scripts/prepare_tour.py
+          fi
           python3 -m unittest discover -s tests -p 'test_contributions.py' -v
       - name: Build and check the static site
         run: |
